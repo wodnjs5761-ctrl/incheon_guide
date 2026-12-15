@@ -71,7 +71,7 @@ const guideTranslations = {
   "rsv_find_2": { en: "Reservation history on the official LOTTE rent-a-car website or app", zh: "樂天租車官方網站或 App 的預約紀錄", ja: "ロッテレンタカー公式サイト・アプリの予約履歴" },
   "rsv_find_3": { en: "If you booked on another website, the confirmation (voucher) from that website", zh: "若透過其他訂車網站預約，請查看該網站的預約確認書(憑證)", ja: "他の予約サイトで予約された場合は、そのサイトの予約確認書(バウチャー)" },
   "rsv_find_note": { en: "※ Reservation numbers from other websites may differ from your LOTTE rent-a-car reservation number.", zh: "※ 其他訂車網站的預約編號可能與樂天租車的預約編號不同。", ja: "※ 他の予約サイトの予約番号は、ロッテレンタカーの予約番号と異なる場合があります。" },
-  "rsv_web_title": { en: "🌐 If you booked on the official English website", zh: "🌐 透過官方英文網站預約的旅客", ja: "🌐 公式英語サイトで予約された場合" },
+  "rsv_web_title": { en: "🌐 If you booked on the official website", zh: "🌐 透過官方網站預約的旅客", ja: "🌐 公式サイトで予約された場合" },
   "rsv_web_desc": { en: "Log in with a verification number sent to the email you used when booking to see your reservation.", zh: "使用預約時填寫的電子郵件接收驗證碼並登入，即可查看預約紀錄。", ja: "予約時に入力したメールアドレスに届く認証番号でログインすると、予約内容を確認できます。" },
   "rsv_web_btn": { en: "View my reservation on the official website", zh: "在官方網站查看我的預約", ja: "公式サイトで予約を見る" },
   "rsv_stop_title": { en: "✋ Please contact us before booking again", zh: "✋ 重新預約前請先聯繫我們", ja: "✋ 再度予約する前にご連絡ください" },

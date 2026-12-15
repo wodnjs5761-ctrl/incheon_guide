@@ -187,6 +187,9 @@
 
     /* 줄바꿈: 한국어·영어는 단어 단위로, 일본어·중국어는 글자 단위로 줄바꿈 */
     body.lang-ko, body.lang-en { word-break: keep-all; overflow-wrap: break-word; }
+    /* 마지막 줄에 한두 단어만 남는 어색한 줄바꿈 방지 */
+    p, li, .menu-text span, .info-box, .text-sub, h1, h2, h3, .step-title { text-wrap: balance; }
+    .nowrap { white-space: nowrap; }
     body.lang-ja, body.lang-zh { word-break: normal; overflow-wrap: anywhere; }
     body.lang-ja [style*="keep-all"], body.lang-zh [style*="keep-all"] { word-break: normal !important; }
     body.lang-zh { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Microsoft YaHei", "Microsoft JhengHei", sans-serif; }
@@ -602,7 +605,7 @@
                   </div>
                   <div style="width: 75px; height: 105px; background: #1e3a8a; border-radius: 6px; box-shadow: 0 6px 14px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;">
                     <i class="fas fa-passport" style="font-size: 28px; margin-bottom: 6px; color: #ffd700;"></i>
-                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1px;">PASSPORT</div>
+                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1px; white-space: nowrap;">PASSPORT</div>
                   </div>
                 </div>
               </li>
@@ -676,15 +679,15 @@
           <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #444; line-height: 1.7;">
             <li data-i18n="rsv_find_1">예약 완료 시 받으신 이메일 또는 문자</li>
             <li data-i18n="rsv_find_2">롯데렌터카 공식 홈페이지·앱의 예약 내역</li>
-            <li data-i18n="rsv_find_3">다른 예약 사이트에서 예약하신 경우, 그 사이트의 예약 확인서(바우처)</li>
+            <li data-i18n="rsv_find_3">다른 예약 사이트에서 예약하신 경우, 그 사이트의 <span class="nowrap">예약 확인서(바우처)</span></li>
           </ul>
           <p style="margin: 12px 0 0 0; font-size: 13px; color: #666; line-height: 1.5;" data-i18n="rsv_find_note">※ 다른 예약 사이트의 예약번호는 롯데렌터카 예약번호와 다를 수 있습니다.</p>
         </div>
 
         <div class="step-item">
-          <div class="step-title black" data-i18n="rsv_web_title">🌐 공식 영문 홈페이지에서 예약하신 경우</div>
-          <p style="margin: 0 0 14px 0; font-size: 14px; color: #444; line-height: 1.5;" data-i18n="rsv_web_desc">예약 시 입력하신 이메일로 인증번호를 받아 로그인하면 예약 내역을 볼 수 있습니다.</p>
-          <a href="https://www.lotterentacar.net/hp/eng/login/login.do?mnCd=EN06&amp;returnurl=https%253A%252F%252Fwww.lotterentacar.net%252Fhp%252Feng%252FmyPage%252Freservation.do" target="_blank" class="messenger-btn btn-email" style="display: flex;"><i class="fas fa-external-link-alt"></i> <span data-i18n="rsv_web_btn">공식 홈페이지에서 내 예약 보기</span></a>
+          <div class="step-title black" data-i18n="rsv_web_title">🌐 공식 홈페이지에서 예약하신 경우</div>
+          <p style="margin: 0 0 14px 0; font-size: 14px; color: #444; line-height: 1.5;" data-i18n="rsv_web_desc">롯데렌터카 공식 홈페이지에 로그인하면 예약 내역을 볼 수 있습니다.</p>
+          <a id="rsv-lookup-btn" href="https://www.lotterentacar.net/hp/kor/login/login.do?mnCd=FN12&amp;returnurl=https%253A%252F%252Fwww.lotterentacar.net%252Fhp%252Fkor%252FmyPage%252Fmain.do" target="_blank" class="messenger-btn btn-email" style="display: flex;"><i class="fas fa-external-link-alt"></i> <span data-i18n="rsv_web_btn">공식 홈페이지에서 내 예약 보기</span></a>
         </div>
 
         <div class="step-item">
@@ -1855,6 +1858,14 @@ function openTerminalLink() {
 
     // 왓츠앱 첫 문장 자동 입력 (언어별)
     updateWhatsAppLinks(langCode);
+
+    // 예약 조회 버튼: 한국어는 국문 홈페이지, 그 외는 영문 홈페이지
+    const rsvBtn = document.getElementById('rsv-lookup-btn');
+    if (rsvBtn) {
+      rsvBtn.href = langCode === 'ko'
+        ? 'https://www.lotterentacar.net/hp/kor/login/login.do?mnCd=FN12&returnurl=https%253A%252F%252Fwww.lotterentacar.net%252Fhp%252Fkor%252FmyPage%252Fmain.do'
+        : 'https://www.lotterentacar.net/hp/eng/login/login.do?mnCd=EN06&returnurl=https%253A%252F%252Fwww.lotterentacar.net%252Fhp%252Feng%252FmyPage%252Freservation.do';
+    }
 
     // 적재공간 리스트가 현재 열려있다면 재렌더링
     const activeTab = document.querySelector('.cargo-tab-btn.active');
