@@ -176,6 +176,9 @@
     .messenger-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 14.5px; border: none; box-shadow: 0 8px 24px rgba(0,0,0,0.08); transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
     .btn-kakao { background-color: #FEE500; color: #000; }
     .btn-whatsapp { background-color: #25D366; color: #fff; }
+    .btn-email { background-color: #1e3a8a; color: #fff; }
+    .pkg-inq-btns { flex-wrap: wrap; gap: 8px; }
+    .pkg-inq-btns .messenger-btn { padding: 14px 8px; font-size: 14px; min-width: 90px; }
 
     .mini-btn-group { display: flex; gap: 10px; margin-bottom: 12px; }
     .mini-btn { flex: 1; text-align: center; padding: 12px 0; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 13.5px; border: none; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
@@ -531,13 +534,15 @@
         </div>
       </div>
 
-      <div style="margin-top: 32px; text-align: center;">
-        <p style="margin: 0 0 8px 0; font-size: 14.5px; color: #444; font-weight: 600;" data-i18n="pkg_footer">
-          예약에 이 패키지를 추가하려면 지점에 문의해 주세요.
+      <div id="pkg-inquiry" style="margin-top: 32px; background: #fff; border: 2px solid #ed1c24; border-radius: 20px; padding: 24px 20px; text-align: center;">
+        <h3 style="margin: 0 0 8px 0; font-size: 17px; color: #111;" data-i18n="pkg_inq_title">📩 이 패키지 문의하기</h3>
+        <p style="margin: 0; font-size: 14px; color: #444; line-height: 1.5;" data-i18n="pkg_footer">
+          예약번호와 원하시는 패키지(I / II)를 보내주시면 예약에 추가해 드립니다.
         </p>
-        <div class="messenger-btn-group">
+        <div class="messenger-btn-group pkg-inq-btns">
+          <a href="https://wa.me/821067557918" data-wa-topic="package" target="_blank" class="messenger-btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
           <a href="https://pf.kakao.com/_Xxcnxbxb" target="_blank" class="messenger-btn btn-kakao"><i class="fas fa-comment"></i> KakaoTalk</a>
-          <a href="https://wa.me/821067557918" target="_blank" class="messenger-btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" id="pkg-email-btn" class="messenger-btn btn-email"><i class="fas fa-envelope"></i> <span data-i18n="btn_email">이메일</span></a>
         </div>
       </div>
     </div>
@@ -1654,10 +1659,27 @@ function openTerminalLink() {
     ja: '[スマートガイド] こんにちは、問い合わせです。',
     zh: '[智能指南] 您好，我想詢問。'
   };
+  // 올인원 패키지 문의용 첫 문장 (왓츠앱·이메일 공통)
+  const PACKAGE_INQUIRY = {
+    ko: { subject: '[스마트 가이드] 올인원 패키지 문의', body: '[스마트 가이드] 올인원 패키지 문의드립니다.\n예약번호:\n예약자 성함:\n희망 패키지 (I / II):' },
+    en: { subject: '[Smart Guide] All-Inclusive Package Inquiry', body: '[Smart Guide] I would like to add the All-Inclusive Package.\nReservation number:\nName:\nPackage (I / II):' },
+    ja: { subject: '[スマートガイド] オールインクルーシブパッケージのお問い合わせ', body: '[スマートガイド] オールインクルーシブパッケージを追加したいです。\n予約番号:\nお名前:\nご希望のパッケージ (I / II):' },
+    zh: { subject: '[智能指南] 全包式專案詢問', body: '[智能指南] 我想加購全包式專案。\n預約編號:\n姓名:\n希望方案 (I / II):' }
+  };
   function updateWhatsAppLinks(langCode) {
     const text = WHATSAPP_GREETING[langCode] || WHATSAPP_GREETING.en;
     const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
-    document.querySelectorAll('a[href*="wa.me/' + WHATSAPP_NUMBER + '"]').forEach(a => { a.href = url; });
+    const pkg = PACKAGE_INQUIRY[langCode] || PACKAGE_INQUIRY.en;
+    const pkgUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(pkg.body);
+    document.querySelectorAll('a[href*="wa.me/' + WHATSAPP_NUMBER + '"]').forEach(a => {
+      a.href = a.getAttribute('data-wa-topic') === 'package' ? pkgUrl : url;
+    });
+    // 이메일 주소는 자동 수집을 막기 위해 나눠서 조합
+    const emailBtn = document.getElementById('pkg-email-btn');
+    if (emailBtn) {
+      const addr = ['534045', 'lotte.net'].join('@');
+      emailBtn.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(pkg.subject) + '&body=' + encodeURIComponent(pkg.body);
+    }
   }
 
   /* 📊 통계 기록 (GA4) */
@@ -1680,6 +1702,7 @@ function openTerminalLink() {
     if (href.indexOf('pf.kakao.com') > -1) method = 'kakao';
     else if (href.indexOf('wa.me') > -1) method = 'whatsapp';
     else if (href.indexOf('tel:') === 0) method = 'phone';
+    else if (href.indexOf('mailto:') === 0) method = 'email';
     if (method) {
       trackEvent('contact_click', { method: method, screen: screen, link_url: href });
     } else if (href.indexOf('map.naver.com') > -1 || href.indexOf('map.kakao.com') > -1) {

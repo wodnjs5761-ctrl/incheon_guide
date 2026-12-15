@@ -8,6 +8,7 @@ const guideTranslations = {
   "copied_ja": "住所をコピーしました。",
   "btn_kakao": { en: "KakaoTalk", zh: "KakaoTalk", ja: "KakaoTalk" },
   "btn_whatsapp": { en: "WhatsApp", zh: "WhatsApp", ja: "WhatsApp" },
+  "btn_email": { en: "Email", zh: "電子郵件", ja: "メール" },
   "video_unsupported": { en: "Your browser does not support the video tag.", zh: "您的瀏覽器不支援影片標籤。", ja: "ブラウザが動画に対応していません。" },
 
   // ================= 헤더 및 하단 네비게이션 =================
@@ -85,7 +86,8 @@ const guideTranslations = {
   "pkg_midsize_note": { en: "* The package price is higher because it includes a fuel allowance of KRW 85,000.", zh: "* 此專案價格較高，因其包含價值 85,000 韓元的燃油額度。", ja: "* 85,000ウォン相当の燃料が含まれるため、パッケージ価格が異なります。" },
   "pkg_midsize_p1_title": { en: "Package I : KRW 120,000", zh: "方案 I : 120,000韓元", ja: "パッケージ I : 120,000ウォン" },
   "pkg_midsize_p2_title": { en: "Package II : KRW 130,000", zh: "方案 II : 130,000韓元", ja: "パッケージ II : 130,000ウォン" },
-  "pkg_footer": { en: "If you would like to add this package to your reservation, please contact our branch.", zh: "如果您想在預約中加購此專案，請聯繫我們的分店。", ja: "このパッケージを予約に追加する場合は、店舗までご連絡ください。" },
+  "pkg_footer": { en: "Send us your reservation number and the package you want (I / II), and we will add it to your reservation.", zh: "請提供您的預約編號及希望的方案 (I / II)，我們將為您加入預約。", ja: "予約番号とご希望のパッケージ (I / II) をお送りいただければ、予約に追加いたします。" },
+  "pkg_inq_title": { en: "📩 Inquire About This Package", zh: "📩 詢問此專案", ja: "📩 このパッケージのお問い合わせ" },
 
   // ================= 대여조건 (Conditions) =================
   "cond_page_title": { en: "✅ Rental Conditions", zh: "✅ 租車資格與條件", ja: "✅ レンタル資格と条件" },
