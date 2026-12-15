@@ -187,8 +187,7 @@
 
     /* 줄바꿈: 한국어·영어는 단어 단위로, 일본어·중국어는 글자 단위로 줄바꿈 */
     body.lang-ko, body.lang-en { word-break: keep-all; overflow-wrap: break-word; }
-    /* 마지막 줄에 한두 단어만 남는 어색한 줄바꿈 방지 */
-    p, li, .menu-text span, .info-box, .text-sub, h1, h2, h3, .step-title { text-wrap: balance; }
+    /* 어색한 줄바꿈 방지: "할 수 있습니다" 등은 본문에서 붙여 씀(&nbsp;), 괄호 설명은 .nowrap */
     .nowrap { white-space: nowrap; }
     body.lang-ja, body.lang-zh { word-break: normal; overflow-wrap: anywhere; }
     body.lang-ja [style*="keep-all"], body.lang-zh [style*="keep-all"] { word-break: normal !important; }
@@ -670,7 +669,7 @@
 
       <div class="alert-box outline-red">
         <h3 data-i18n="rsv_dup_title">⚠️ 중복 예약에 주의해 주세요</h3>
-        <p style="word-break: keep-all;" data-i18n="rsv_dup_desc">예약이 2건 이상이면 사용하지 않는 예약에 수수료가 생길 수 있습니다. 대여 24시간 이내 취소는 <strong>5,000원</strong>, 취소 없이 오지 않으시면(노쇼) <strong>대여 요금의 10%</strong>가 차감됩니다.</p>
+        <p style="word-break: keep-all;" data-i18n="rsv_dup_desc">예약이 2건 이상이면 사용하지 않는 예약에 수수료가 생길&nbsp;수&nbsp;있습니다. 대여 24시간 이내 취소는 <strong>5,000원</strong>, 취소 없이 오지 않으시면(노쇼) <strong>대여 요금의 10%</strong>가 차감됩니다.</p>
       </div>
 
       <div class="step-list">
@@ -681,19 +680,19 @@
             <li data-i18n="rsv_find_2">롯데렌터카 공식 홈페이지·앱의 예약 내역</li>
             <li data-i18n="rsv_find_3">다른 예약 사이트에서 예약하신 경우, 그 사이트의 <span class="nowrap">예약 확인서(바우처)</span></li>
           </ul>
-          <p style="margin: 12px 0 0 0; font-size: 13px; color: #666; line-height: 1.5;" data-i18n="rsv_find_note">※ 다른 예약 사이트의 예약번호는 롯데렌터카 예약번호와 다를 수 있습니다.</p>
+          <p style="margin: 12px 0 0 0; font-size: 13px; color: #666; line-height: 1.5;" data-i18n="rsv_find_note">※ 다른 예약 사이트의 예약번호는 롯데렌터카 예약번호와 다를&nbsp;수&nbsp;있습니다.</p>
         </div>
 
         <div class="step-item">
           <div class="step-title black" data-i18n="rsv_web_title">🌐 공식 홈페이지에서 예약하신 경우</div>
-          <p style="margin: 0 0 14px 0; font-size: 14px; color: #444; line-height: 1.5;" data-i18n="rsv_web_desc">롯데렌터카 공식 홈페이지에 로그인하면 예약 내역을 볼 수 있습니다.</p>
+          <p style="margin: 0 0 14px 0; font-size: 14px; color: #444; line-height: 1.5;" data-i18n="rsv_web_desc">롯데렌터카 공식 홈페이지에 로그인하면 예약 내역을 볼&nbsp;수&nbsp;있습니다.</p>
           <a id="rsv-lookup-btn" href="https://www.lotterentacar.net/hp/kor/login/login.do?mnCd=FN12&amp;returnurl=https%253A%252F%252Fwww.lotterentacar.net%252Fhp%252Fkor%252FmyPage%252Fmain.do" target="_blank" class="messenger-btn btn-email" style="display: flex;"><i class="fas fa-external-link-alt"></i> <span data-i18n="rsv_web_btn">공식 홈페이지에서 내 예약 보기</span></a>
         </div>
 
         <div class="step-item">
           <div class="step-title black" data-i18n="rsv_stop_title">✋ 다시 예약하기 전에 먼저 연락해 주세요</div>
           <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #444; line-height: 1.7;">
-            <li data-i18n="rsv_stop_1"><strong>온라인 결제가 되지 않을 때</strong> — 다시 예약하면 예약이 2건 생길 수 있습니다.</li>
+            <li data-i18n="rsv_stop_1"><strong>온라인 결제가 되지 않을 때</strong> — 다시 예약하면 예약이 2건 생길&nbsp;수&nbsp;있습니다.</li>
             <li data-i18n="rsv_stop_2"><strong>다른 예약 사이트에서도 예약하셨을 때</strong></li>
             <li data-i18n="rsv_stop_3"><strong>1터미널(T1)과 2터미널(T2)을 헷갈려</strong> 두 곳에 예약하셨을 때</li>
             <li data-i18n="rsv_stop_4"><strong>가격 비교를 위해 여러 예약을 만드셨을 때</strong> — 사용하지 않을 예약은 대여 24시간 전까지 취소해 주세요.</li>
@@ -757,7 +756,7 @@
             <span data-i18n="faq_q4">결제는 어떤 카드로 해야 하나요? 체크카드나 애플페이도 되나요?</span>
           </div>
           <div class="info-box" style="background:#f9fafb;" data-i18n="faq_a4">
-            운전자 본인 명의의 <strong>신용카드, 체크카드, 애플페이(Apple Pay)</strong>로 결제하실 수 있습니다. 해외 발급 체크카드는 승인이 거절되는 경우가 있으니, 가능하면 <strong>비자(Visa) 또는 마스터(Mastercard) 신용카드</strong>를 함께 준비해 주세요.
+            운전자 본인 명의의 <strong>신용카드, 체크카드, 애플페이(Apple Pay)</strong>로 결제하실&nbsp;수&nbsp;있습니다. 해외 발급 체크카드는 승인이 거절되는 경우가 있으니, 가능하면 <strong>비자(Visa) 또는 마스터(Mastercard) 신용카드</strong>를 함께 준비해 주세요.
           </div>
         </div>
 
@@ -767,7 +766,7 @@
             <span data-i18n="faq_q5">하이패스(고속도로 통행료)와 과태료는 어떻게 결제하나요?</span>
           </div>
           <div class="info-box" style="background:#f9fafb;" data-i18n="faq_a5">
-            하이패스 단말기가 장착된 차량은 요금소의 파란색 선(하이패스 차로)을 무정차 통과하시면 됩니다. 대여 중 발생한 통행료와 과태료는 대여 시 작성하신 <strong>카드 정보 수집 동의서의 카드로 영업소에서 대신 납부</strong>합니다. 고지서 발송에 시간이 걸려 반납 후 몇 주 뒤에 청구될 수 있습니다.
+            하이패스 단말기가 장착된 차량은 요금소의 파란색 선(하이패스 차로)을 무정차 통과하시면 됩니다. 대여 중 발생한 통행료와 과태료는 대여 시 작성하신 <strong>카드 정보 수집 동의서의 카드로 영업소에서 대신 납부</strong>합니다. 고지서 발송에 시간이 걸려 반납 후 몇 주 뒤에 청구될&nbsp;수&nbsp;있습니다.
           </div>
         </div>
 
@@ -793,10 +792,10 @@
         <div class="step-item">
           <div class="step-title black" style="font-size: 16px; line-height: 1.4;">
             <span style="color: #ed1c24;">Q.</span>
-            <span data-i18n="faq_q8">다른 사람도 운전할 수 있나요? (추가 운전자)</span>
+            <span data-i18n="faq_q8">다른 사람도 운전할&nbsp;수&nbsp;있나요? (추가 운전자)</span>
           </div>
           <div class="info-box" style="background:#f9fafb;" data-i18n="faq_a8">
-            추가 운전자는 <strong>임차인 포함 최대 3명</strong>까지 등록할 수 있으며, 대여 조건(만 21세 이상 만 80세 미만, 면허 취득 1년 이상)을 충족해야 합니다. 외국인은 추가 운전자도 <strong>여권과 국제운전면허증 원본</strong>이 필요합니다. 계약서에 등록되지 않은 사람이 운전하다 사고가 나면 <strong>보험 혜택을 받을 수 없습니다.</strong>
+            추가 운전자는 <strong>임차인 포함 최대 3명</strong>까지 등록할&nbsp;수&nbsp;있으며, 대여 조건(만 21세 이상 만 80세 미만, 면허 취득 1년 이상)을 충족해야 합니다. 외국인은 추가 운전자도 <strong>여권과 국제운전면허증 원본</strong>이 필요합니다. 계약서에 등록되지 않은 사람이 운전하다 사고가 나면 <strong>보험 혜택을 받을&nbsp;수&nbsp;없습니다.</strong>
           </div>
         </div>
         <div class="step-item">
@@ -814,7 +813,7 @@
             <span data-i18n="faq_q10">하이패스 카드는 반납하면 환불되나요?</span>
           </div>
           <div class="info-box" style="background:#f9fafb;" data-i18n="faq_a10">
-            지점에서 구매하신 하이패스 카드(35,000원, 카드값 5,000원 포함)는 반납하셔도 <strong>카드 비용은 환불되지 않습니다.</strong> 남은 충전 금액은 SM하이플러스(1644-6500)를 통해 환불받으실 수 있으며, 소정의 수수료가 발생할 수 있습니다.
+            지점에서 구매하신 하이패스 카드(35,000원, 카드값 5,000원 포함)는 반납하셔도 <strong>카드 비용은 환불되지 않습니다.</strong> 남은 충전 금액은 SM하이플러스(1644-6500)를 통해 환불받으실&nbsp;수&nbsp;있으며, 소정의 수수료가 발생할&nbsp;수&nbsp;있습니다.
           </div>
         </div>
       </div>
@@ -1122,7 +1121,7 @@
                <li><strong data-i18n="key_msg_car">차량번호:</strong> 12하3456</li>
              </ul>
              <span style="color: #ed1c24; font-weight: bold; display: block; margin-bottom: 8px;" data-i18n="key_nosmoke">※ 전 차량 금연입니다(전자담배 포함). 위반 시 청소비가 청구됩니다.</span>
-             <span style="color: #666; font-size: 12.5px; display: block;" data-i18n="key_change_note">* 사고 등으로 차량 운행이 불가할 경우 사전에 안내 후 차량 번호가 변경될 수 있습니다.</span>
+             <span style="color: #666; font-size: 12.5px; display: block;" data-i18n="key_change_note">* 사고 등으로 차량 운행이 불가할 경우 사전에 안내 후 차량 번호가 변경될&nbsp;수&nbsp;있습니다.</span>
            </div>
         </div>
 
@@ -1450,7 +1449,7 @@
         <div class="step-item" style="background: #f8fafc;">
           <div class="step-title" style="color: #334155;" data-i18n="drv_pay_title">💵 주차장 결제 팁</div>
           <p style="margin: 0; font-size: 14.5px; color: #444; line-height: 1.6;" data-i18n="drv_pay_desc">
-            해외 신용카드가 안될 수 있으니 소액 현금을 지참하세요.
+            해외 신용카드가 안될&nbsp;수&nbsp;있으니 소액 현금을 지참하세요.
           </p>
         </div>
 
