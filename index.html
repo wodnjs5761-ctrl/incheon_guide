@@ -1284,7 +1284,7 @@
             
               <strong style="color: #ed1c24;" data-i18n="ret_cont_t2_title">[T2 반납]</strong><br>
               <span style="font-size: 14px; color: #444; line-height: 1.5;" data-i18n="ret_cont_t2_desc">
-                차량을 <strong>지하 1층(B1) 119 구역</strong> 에 주차하신 후, 공항 방향 통로 벽면에 위치한 <strong>반납 키 박스</strong>에 키를 넣어주세요.
+                차량을 <strong>지하 1층(B1) 119 구역</strong> 에 주차하신 후, 공항 방향 통로 벽면에 위치한 <strong>흰색 반납 키 박스</strong>에 키를 넣어주세요.
               </span>
               <img src="./img/return_keybox_t2.jpg" alt="T2 119 구역 반납 키 박스" class="info-img" loading="lazy">
             </div>
@@ -1307,6 +1307,9 @@
                 <strong>지하 M층 123 구역</strong> 주차 ❯ <strong>차량 키는 차 안에 두기</strong>
               </span>
             </div>
+            <p style="margin: 16px 0 0 0; font-size: 13.5px; color: #c2410c; background: #fff7ed; border-radius: 12px; padding: 12px 14px; line-height: 1.6; word-break: keep-all;" data-i18n="ret_ow_after">
+              🌙 <strong>영업시간 외(무인 반납)</strong>에는 편도 반납 차량도 위 '인천공항영업소에서 대여한 차량'과 같이 <strong>T1 지하 3층 H35 구역</strong> / <strong>T2 지하 1층 119 구역</strong>에 주차한 뒤 <strong>흰색 키 박스</strong>에 키를 넣어 주세요.
+            </p>
           </div>
         </div>
 
@@ -1813,34 +1816,47 @@ function openTerminalLink() {
   /* 🟢 영업 상태 표시 (한국 시간 기준, T1·T2 동일: 평일 06~20시, 주말 08~20시) */
   const OPEN_TXT = {
     ko: { open: '🟢 지금 영업 중', until: '오늘 20:00까지', closed: '🟠 지금은 영업시간이 아닙니다', today: '오늘 {t} 오픈', tomorrow: '내일 {t} 오픈',
-          hours: '평일 06:00~20:00 · 주말 08:00~20:00 (T1·T2 동일)',
+          hours: '평일 06:00~20:00 · 주말·공휴일 08:00~20:00 (T1·T2 동일)',
           after: '반납하실 경우 아래 구역에 주차한 뒤 차량 키를 <strong>흰색 키박스</strong>에 넣어 주세요.<br>· T1: 지하 3층 <strong>H35 구역</strong> (H35-10 기둥)<br>· T2: 지하 1층 <strong>119 구역</strong> (벽면)',
           oneway: '다른 지점에서 대여한 편도 반납 차량도 같은 방법으로 반납해 주세요.', link: '키박스 위치 보기 ›' },
     en: { open: '🟢 Open now', until: 'until 20:00 today', closed: '🟠 We are closed now', today: 'Opens today at {t}', tomorrow: 'Opens tomorrow at {t}',
-          hours: 'Weekdays 06:00–20:00 · Weekends 08:00–20:00 (T1 & T2)',
+          hours: 'Weekdays 06:00–20:00 · Weekends & holidays 08:00–20:00 (T1 & T2)',
           after: 'To return the car, park in the area below and drop the car key into the <strong>white keybox</strong>.<br>· T1: B3, <strong>Area H35</strong> (pillar H35-10)<br>· T2: B1, <strong>Area 119</strong> (on the wall)',
           oneway: 'One-way returns rented from another branch: please return the same way.', link: 'See keybox location ›' },
     ja: { open: '🟢 営業中', until: '本日20:00まで', closed: '🟠 ただいま営業時間外です', today: '本日{t}開店', tomorrow: '明日{t}開店',
-          hours: '平日 06:00〜20:00・週末 08:00〜20:00（T1・T2共通）',
+          hours: '平日 06:00〜20:00・土日祝 08:00〜20:00（T1・T2共通）',
           after: 'ご返却の際は、下記エリアに駐車後、車の鍵を<strong>白いキーボックス</strong>に入れてください。<br>・T1：地下3階 <strong>H35エリア</strong>（H35-10番柱）<br>・T2：地下1階 <strong>119エリア</strong>（壁面）',
           oneway: '他店舗でレンタルした乗り捨て返却車両も同じ方法でご返却ください。', link: 'キーボックスの場所を見る ›' },
     zh: { open: '🟢 營業中', until: '今日營業至 20:00', closed: '🟠 目前非營業時間', today: '今日 {t} 開始營業', tomorrow: '明日 {t} 開始營業',
-          hours: '平日 06:00~20:00・週末 08:00~20:00（T1、T2 相同）',
+          hours: '平日 06:00~20:00・週末及國定假日 08:00~20:00（T1、T2 相同）',
           after: '還車時，請停放在下列區域後，將車鑰匙投入<strong>白色鑰匙櫃</strong>。<br>・T1：地下3樓 <strong>H35 區</strong>（H35-10 號柱子）<br>・T2：地下1樓 <strong>119 區</strong>（牆面）',
           oneway: '從其他分店租借的甲租乙還車輛，也請以相同方式還車。', link: '查看鑰匙櫃位置 ›' }
   };
-  function koreaNow() {
+  // 공휴일(대체공휴일 포함)은 주말과 같은 영업시간 — 매년 말 다음 해 날짜를 추가해야 함
+  // 출처: 우주항공청 2027년 월력요항(2026.6.29 발표) 기준
+  const KR_HOLIDAYS = [
+    '2026-12-25',
+    '2027-01-01', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-03-01',
+    '2027-05-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-06-06', '2027-07-17', '2027-07-19',
+    '2027-08-15', '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-03', '2027-10-04',
+    '2027-10-09', '2027-10-11', '2027-12-25', '2027-12-27'
+  ];
+  function koreaDate(offsetDays) {
     // 기기 시간대와 상관없이 한국 시간(UTC+9)으로 계산
-    const d = new Date(Date.now() + 9 * 3600 * 1000);
-    return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+    const d = new Date(Date.now() + 9 * 3600 * 1000 + (offsetDays || 0) * 86400 * 1000);
+    return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes(), ymd: d.toISOString().slice(0, 10) };
   }
-  function openMinOf(day) { return (day === 0 || day === 6) ? 8 * 60 : 6 * 60; }
+  function koreaNow() { return koreaDate(0); }
+  function openMinOf(kd) {
+    const offDay = kd.day === 0 || kd.day === 6 || KR_HOLIDAYS.indexOf(kd.ymd) > -1;
+    return offDay ? 8 * 60 : 6 * 60;
+  }
   function fmtMin(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
   function updateOpenStatus() {
     const lang = OPEN_TXT[document.documentElement.lang] ? document.documentElement.lang : 'ko';
     const T = OPEN_TXT[lang];
     const now = koreaNow();
-    const openMin = openMinOf(now.day), closeMin = 20 * 60;
+    const openMin = openMinOf(now), closeMin = 20 * 60;
     let html, closed = false;
     if (now.min >= openMin && now.min < closeMin) {
       html = '<div class="os-head">' + T.open + ' · ' + T.until + '</div>';
@@ -1848,7 +1864,7 @@ function openTerminalLink() {
       closed = true;
       const next = now.min < openMin
         ? T.today.replace('{t}', fmtMin(openMin))
-        : T.tomorrow.replace('{t}', fmtMin(openMinOf((now.day + 1) % 7)));
+        : T.tomorrow.replace('{t}', fmtMin(openMinOf(koreaDate(1))));
       html = '<div class="os-head">' + T.closed + ' · ' + next + '</div>'
            + '<div class="os-after">' + T.after + '<span class="os-sub">' + T.oneway + '</span>'
            + '<a class="os-link" onclick="goKeyboxReturn()">' + T.link + '</a></div>';
@@ -1885,7 +1901,7 @@ function openTerminalLink() {
     zh: { title: '聯絡我們之前，請先看看', sub: '點擊問題即可查看回答。', cont: '仍要聯絡我們', close: '關閉' }
   };
   const INQ_FAQ = { home: [1, 3, 8], return: [6, 7, 10] };
-  const INQ_METHOD_LABEL = { kakao: 'KakaoTalk', whatsapp: 'WhatsApp', phone: '📞' };
+  const INQ_METHOD_LABEL = { kakao: 'KakaoTalk', whatsapp: 'WhatsApp' };
   let inqShown = false;
   try { inqShown = sessionStorage.getItem('inqShown') === '1'; } catch (e) {}
   function activeViewId() {
@@ -1964,9 +1980,9 @@ function openTerminalLink() {
     else if (href.indexOf('wa.me') > -1) method = 'whatsapp';
     else if (href.indexOf('tel:') === 0) method = 'phone';
     else if (href.indexOf('mailto:') === 0) method = 'email';
-    // 홈·반납 화면(상단 아이콘 포함)에서 처음 카톡·왓츠앱·전화 문의를 누르면 자주 묻는 질문을 먼저 보여줌
+    // 홈·반납 화면(상단 아이콘 포함)에서 처음 카톡·왓츠앱 문의를 누르면 자주 묻는 질문을 먼저 보여줌
     const curView = activeViewId();
-    if (!inqShown && !link.hasAttribute('data-no-gate') && (method === 'kakao' || method === 'whatsapp' || method === 'phone')
+    if (!inqShown && !link.hasAttribute('data-no-gate') && (method === 'kakao' || method === 'whatsapp')
         && INQ_FAQ[curView] && (screen === 'header' || screen === curView)) {
       e.preventDefault();
       e.stopPropagation();
