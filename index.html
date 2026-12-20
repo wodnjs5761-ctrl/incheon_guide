@@ -189,6 +189,42 @@
     body.lang-ko, body.lang-en { word-break: keep-all; overflow-wrap: break-word; }
     /* 어색한 줄바꿈 방지: "할 수 있습니다" 등은 본문에서 붙여 씀(&nbsp;), 괄호 설명은 .nowrap */
     .nowrap { white-space: nowrap; }
+
+    /* 영업 상태 표시 */
+    .open-status { border-radius: 16px; padding: 14px 18px; font-size: 13.5px; line-height: 1.55; color: #333; background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .open-status.closed { background: #fff7ed; border-color: #fed7aa; }
+    .open-status .os-head { font-size: 15px; font-weight: 800; color: #15803d; }
+    .open-status.closed .os-head { color: #c2410c; }
+    .open-status .os-hours { color: #666; font-size: 12.5px; margin-top: 2px; }
+    .open-status .os-after { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fdba74; }
+    .open-status .os-sub { color: #777; font-size: 12.5px; display: block; margin-top: 2px; }
+    .open-status .os-link { display: inline-block; margin-top: 8px; color: #c2410c; font-weight: 800; text-decoration: none; cursor: pointer; }
+    /* 반납 전 체크리스트 */
+    .ret-check { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px 18px; margin-bottom: 20px; }
+    .ret-check h3 { font-size: 15px; margin: 0 0 10px 0; }
+    .ret-check-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #f1f5f9; cursor: pointer; font-size: 13.5px; line-height: 1.5; color: #333; }
+    .ret-check-item:first-of-type { border-top: none; }
+    .ret-check-box { flex: 0 0 22px; height: 22px; border: 2px solid #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 900; margin-top: 1px; }
+    .ret-check-item.checked .ret-check-box { background: #16a34a; border-color: #16a34a; }
+    .ret-check-item.checked .ret-check-text { color: #94a3b8; }
+    .ret-check-done { display: none; margin-top: 8px; font-size: 13.5px; font-weight: 800; color: #16a34a; }
+    .ret-check.all-done .ret-check-done { display: block; }
+    /* 문의 전 자주 묻는 질문 */
+    .inq-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; display: none; }
+    .inq-backdrop.show { display: block; }
+    .inq-sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 600px; margin: 0 auto; background: #fff; border-radius: 20px 20px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); z-index: 101; max-height: 82vh; overflow-y: auto; transform: translateY(100%); transition: transform .25s ease; }
+    .inq-sheet.show { transform: translateY(0); }
+    .inq-sheet h3 { font-size: 17px; margin: 0 0 4px 0; }
+    .inq-sheet .inq-sub { font-size: 13px; color: #666; margin: 0 0 12px 0; }
+    .inq-q { border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+    .inq-q-title { padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; gap: 6px; }
+    .inq-q-title::after { content: '＋'; margin-left: auto; color: #94a3b8; }
+    .inq-q.open .inq-q-title::after { content: '－'; }
+    .inq-q-body { display: none; padding: 0 14px 12px; font-size: 13.5px; line-height: 1.6; color: #444; }
+    .inq-q.open .inq-q-body { display: block; }
+    .inq-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .inq-continue { display: block; text-align: center; background: #111; color: #fff; font-weight: 800; font-size: 15px; padding: 14px; border-radius: 12px; text-decoration: none; }
+    .inq-close { background: none; border: none; color: #666; font-size: 14px; padding: 8px; cursor: pointer; }
     body.lang-ja, body.lang-zh { word-break: normal; overflow-wrap: anywhere; }
     body.lang-ja [style*="keep-all"], body.lang-zh [style*="keep-all"] { word-break: normal !important; }
     body.lang-zh { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Microsoft YaHei", "Microsoft JhengHei", sans-serif; }
@@ -295,6 +331,7 @@
       <h3 style="font-size: 14.5px; margin-bottom: 4px;" data-i18n="alert_dup_title">🔎 예약이 2건 이상 되어 있지 않나요?</h3>
       <p style="font-size: 13px; color: #444; line-height: 1.5;"><span data-i18n="alert_dup_desc">결제 오류로 다시 예약하셨거나 여러 사이트에서 예약하셨다면 꼭 알려주세요.</span> <strong style="color: #1e3a8a; white-space: nowrap;" data-i18n="alert_dup_link">내 예약 확인 ❯</strong></p>
     </div>
+    <div class="open-status" style="margin: 12px 20px 0;"></div>
     <div class="alert-box outline-red" style="margin: 20px 20px 0; display: none;" data-lang-only="zh">
       <h3 style="color: #ed1c24; font-size: 15px; margin-bottom: 6px;" data-i18n="alert_zh_title">⚠️ 國際駕照 (IDP) 租車重要公告</h3>
       <p style="font-size: 13.5px; color: #444; line-height: 1.5;" data-i18n="alert_zh_desc">
@@ -877,6 +914,16 @@
     </div>
     <div class="detail-content">
       <h1 style="margin-bottom: 24px;" data-i18n="ret_page_title">🚘 차량 반납 진입로 안내</h1>
+
+      <div class="open-status" style="margin-bottom: 16px;"></div>
+
+      <div class="ret-check" id="ret-check">
+        <h3 data-i18n="ret_chk_title">✅ 반납 전 확인해 주세요</h3>
+        <div class="ret-check-item" onclick="toggleRetCheck(this)"><span class="ret-check-box">✓</span><span class="ret-check-text" data-i18n="ret_chk_fuel"><strong>주유</strong> — 대여하실 때와 같은 양으로 채우셨나요? (올인원 패키지는 주유하지 않아도 됩니다)</span></div>
+        <div class="ret-check-item" onclick="toggleRetCheck(this)"><span class="ret-check-box">✓</span><span class="ret-check-text" data-i18n="ret_chk_hipass"><strong>하이패스 카드</strong> — 구매하신 카드는 단말기에서 빼서 챙겨 가세요.</span></div>
+        <div class="ret-check-item" onclick="toggleRetCheck(this)"><span class="ret-check-box">✓</span><span class="ret-check-text" data-i18n="ret_chk_belong"><strong>개인 소지품</strong> — 여권, 지갑, 휴대폰·충전기, 트렁크 짐을 모두 챙기셨나요?</span></div>
+        <div class="ret-check-done" data-i18n="ret_chk_done">확인 완료! 아래 안내에 따라 반납해 주세요.</div>
+      </div>
       
       <div class="tab-container">
         <div id="btn-tab-t1" class="tab-btn active-blue" onclick="switchReturnTab('t1')">✈️ T1</div>
@@ -1762,6 +1809,140 @@ function openTerminalLink() {
     }
   }
 
+
+  /* 🟢 영업 상태 표시 (한국 시간 기준, T1·T2 동일: 평일 06~20시, 주말 08~20시) */
+  const OPEN_TXT = {
+    ko: { open: '🟢 지금 영업 중', until: '오늘 20:00까지', closed: '🟠 지금은 영업시간이 아닙니다', today: '오늘 {t} 오픈', tomorrow: '내일 {t} 오픈',
+          hours: '평일 06:00~20:00 · 주말 08:00~20:00 (T1·T2 동일)',
+          after: '반납하실 경우 주차 후 차량 키를 <strong>흰색 키박스</strong>에 넣어 주세요.',
+          oneway: '다른 지점에서 대여한 편도 반납 차량은 키를 차 안에 두세요.', link: '키박스 위치 보기 ›' },
+    en: { open: '🟢 Open now', until: 'until 20:00 today', closed: '🟠 We are closed now', today: 'Opens today at {t}', tomorrow: 'Opens tomorrow at {t}',
+          hours: 'Weekdays 06:00–20:00 · Weekends 08:00–20:00 (T1 & T2)',
+          after: 'To return the car, park and drop the car key into the <strong>white keybox</strong>.',
+          oneway: 'One-way returns rented from another branch: leave the key inside the car.', link: 'See keybox location ›' },
+    ja: { open: '🟢 営業中', until: '本日20:00まで', closed: '🟠 ただいま営業時間外です', today: '本日{t}開店', tomorrow: '明日{t}開店',
+          hours: '平日 06:00〜20:00・週末 08:00〜20:00（T1・T2共通）',
+          after: 'ご返却の際は、駐車後に車の鍵を<strong>白いキーボックス</strong>に入れてください。',
+          oneway: '他店舗でレンタルした乗り捨て返却車両は、鍵を車内に置いてください。', link: 'キーボックスの場所を見る ›' },
+    zh: { open: '🟢 營業中', until: '今日營業至 20:00', closed: '🟠 目前非營業時間', today: '今日 {t} 開始營業', tomorrow: '明日 {t} 開始營業',
+          hours: '平日 06:00~20:00・週末 08:00~20:00（T1、T2 相同）',
+          after: '還車時，請停好車後將車鑰匙投入<strong>白色鑰匙櫃</strong>。',
+          oneway: '從其他分店租借的甲租乙還車輛，請將鑰匙留在車內。', link: '查看鑰匙櫃位置 ›' }
+  };
+  function koreaNow() {
+    // 기기 시간대와 상관없이 한국 시간(UTC+9)으로 계산
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+  function openMinOf(day) { return (day === 0 || day === 6) ? 8 * 60 : 6 * 60; }
+  function fmtMin(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  function updateOpenStatus() {
+    const lang = OPEN_TXT[document.documentElement.lang] ? document.documentElement.lang : 'ko';
+    const T = OPEN_TXT[lang];
+    const now = koreaNow();
+    const openMin = openMinOf(now.day), closeMin = 20 * 60;
+    let html, closed = false;
+    if (now.min >= openMin && now.min < closeMin) {
+      html = '<div class="os-head">' + T.open + ' · ' + T.until + '</div>';
+    } else {
+      closed = true;
+      const next = now.min < openMin
+        ? T.today.replace('{t}', fmtMin(openMin))
+        : T.tomorrow.replace('{t}', fmtMin(openMinOf((now.day + 1) % 7)));
+      html = '<div class="os-head">' + T.closed + ' · ' + next + '</div>'
+           + '<div class="os-after">' + T.after + '<span class="os-sub">' + T.oneway + '</span>'
+           + '<a class="os-link" onclick="goKeyboxReturn()">' + T.link + '</a></div>';
+    }
+    html += '<div class="os-hours">' + T.hours + '</div>';
+    document.querySelectorAll('.open-status').forEach(el => {
+      el.classList.toggle('closed', closed);
+      el.innerHTML = html;
+    });
+  }
+  function goKeyboxReturn() {
+    navigate('keybox');
+    try { switchKbMainTab('return'); } catch (e) {}
+    trackEvent('open_status_click', { action: 'keybox_return' });
+  }
+  updateOpenStatus();
+  setInterval(updateOpenStatus, 60 * 1000);
+
+  /* ✅ 반납 전 체크리스트 */
+  function toggleRetCheck(el) {
+    el.classList.toggle('checked');
+    const box = document.getElementById('ret-check');
+    const items = box.querySelectorAll('.ret-check-item');
+    const done = box.querySelectorAll('.ret-check-item.checked').length === items.length;
+    if (done && !box.classList.contains('all-done')) trackEvent('return_checklist', { action: 'all_checked' });
+    box.classList.toggle('all-done', done);
+  }
+
+  /* 💬 문의 전 자주 묻는 질문 (홈·반납 화면, 세션당 1회) */
+  const INQ_TXT = {
+    ko: { title: '문의 전에 확인해 보세요', sub: '질문을 누르면 답변이 보여요.', cont: '그래도 문의하기', close: '닫기' },
+    en: { title: 'Quick answers before you contact us', sub: 'Tap a question to see the answer.', cont: 'Contact us anyway', close: 'Close' },
+    ja: { title: 'お問い合わせの前にご確認ください', sub: '質問をタップすると回答が表示されます。', cont: 'それでも問い合わせる', close: '閉じる' },
+    zh: { title: '聯絡我們之前，請先看看', sub: '點擊問題即可查看回答。', cont: '仍要聯絡我們', close: '關閉' }
+  };
+  const INQ_FAQ = { home: [1, 3, 8], return: [6, 7, 10] };
+  const INQ_METHOD_LABEL = { kakao: 'KakaoTalk', whatsapp: 'WhatsApp', phone: '📞' };
+  let inqShown = false;
+  try { inqShown = sessionStorage.getItem('inqShown') === '1'; } catch (e) {}
+  function activeViewId() {
+    const v = document.querySelector('.view.active');
+    return v ? v.id.replace('view-', '') : 'home';
+  }
+  function openInqSheet(link, method, screen, viewId) {
+    const lang = INQ_TXT[document.documentElement.lang] ? document.documentElement.lang : 'ko';
+    const T = INQ_TXT[lang];
+    document.getElementById('inq-title').textContent = T.title;
+    document.getElementById('inq-sub').textContent = T.sub;
+    document.getElementById('inq-close').textContent = T.close;
+    const list = document.getElementById('inq-list');
+    list.innerHTML = '';
+    INQ_FAQ[viewId].forEach(n => {
+      const q = document.querySelector('[data-i18n="faq_q' + n + '"]');
+      const a = document.querySelector('[data-i18n="faq_a' + n + '"]');
+      if (!q || !a) return;
+      const item = document.createElement('div');
+      item.className = 'inq-q';
+      item.innerHTML = '<div class="inq-q-title"><span style="color:#ed1c24;">Q.</span><span></span></div><div class="inq-q-body"></div>';
+      item.querySelector('.inq-q-title span:last-child').innerHTML = q.innerHTML;
+      item.querySelector('.inq-q-body').innerHTML = a.innerHTML;
+      item.querySelector('.inq-q-title').onclick = function() {
+        item.classList.toggle('open');
+        if (item.classList.contains('open')) trackEvent('inquiry_faq', { action: 'faq_open', faq: 'q' + n, screen: screen });
+      };
+      list.appendChild(item);
+    });
+    const cont = document.getElementById('inq-continue');
+    cont.href = link.getAttribute('href');
+    cont.target = link.getAttribute('target') || '_self';
+    cont.setAttribute('data-screen', screen);
+    cont.textContent = T.cont + ' · ' + INQ_METHOD_LABEL[method];
+    document.getElementById('inq-backdrop').classList.add('show');
+    document.getElementById('inq-sheet').classList.add('show');
+    inqShown = true;
+    try { sessionStorage.setItem('inqShown', '1'); } catch (e) {}
+    trackEvent('inquiry_faq', { action: 'shown', method: method, screen: screen });
+  }
+  function closeInqSheet(fromContinue) {
+    document.getElementById('inq-backdrop').classList.remove('show');
+    document.getElementById('inq-sheet').classList.remove('show');
+    if (!fromContinue) trackEvent('inquiry_faq', { action: 'close' });
+  }
+  function bindInqContinue() {
+    const cont = document.getElementById('inq-continue');
+    if (!cont || cont._bound) return;
+    cont._bound = true;
+    cont.addEventListener('click', function() {
+      trackEvent('inquiry_faq', { action: 'continue' });
+      setTimeout(function() { closeInqSheet(true); }, 300);
+    });
+  }
+  bindInqContinue();
+  document.addEventListener('DOMContentLoaded', bindInqContinue);
+
   /* 📊 통계 기록 (GA4) */
   function trackEvent(name, params) {
     try {
@@ -1777,12 +1958,21 @@ function openTerminalLink() {
     if (!link) return;
     const href = link.getAttribute('href') || '';
     const viewEl = link.closest('.view');
-    const screen = viewEl ? viewEl.id.replace('view-', '') : 'header';
+    const screen = link.getAttribute('data-screen') || (viewEl ? viewEl.id.replace('view-', '') : 'header');
     let method = '';
     if (href.indexOf('pf.kakao.com') > -1) method = 'kakao';
     else if (href.indexOf('wa.me') > -1) method = 'whatsapp';
     else if (href.indexOf('tel:') === 0) method = 'phone';
     else if (href.indexOf('mailto:') === 0) method = 'email';
+    // 홈·반납 화면(상단 아이콘 포함)에서 처음 카톡·왓츠앱·전화 문의를 누르면 자주 묻는 질문을 먼저 보여줌
+    const curView = activeViewId();
+    if (!inqShown && !link.hasAttribute('data-no-gate') && (method === 'kakao' || method === 'whatsapp' || method === 'phone')
+        && INQ_FAQ[curView] && (screen === 'header' || screen === curView)) {
+      e.preventDefault();
+      e.stopPropagation();
+      openInqSheet(link, method, screen, curView);
+      return;
+    }
     if (method) {
       trackEvent('contact_click', { method: method, screen: screen, link_url: href });
     } else if (href.indexOf('map.naver.com') > -1 || href.indexOf('map.kakao.com') > -1) {
@@ -1854,6 +2044,9 @@ function openTerminalLink() {
         el.innerHTML = guideTranslations[key][langCode];
       }
     });
+
+    // 영업 상태 문구 언어 변경
+    if (typeof updateOpenStatus === 'function') updateOpenStatus();
 
     // 왓츠앱 첫 문장 자동 입력 (언어별)
     updateWhatsAppLinks(langCode);
@@ -2201,5 +2394,16 @@ function switchKbMainTab(tabName) {
   });
 
 </script>
+  <!-- 문의 전 자주 묻는 질문 (홈·반납 화면에서 처음 문의 버튼을 누를 때 1회) -->
+  <div class="inq-backdrop" id="inq-backdrop" onclick="closeInqSheet()"></div>
+  <div class="inq-sheet" id="inq-sheet" role="dialog" aria-modal="true">
+    <h3 id="inq-title"></h3>
+    <p class="inq-sub" id="inq-sub"></p>
+    <div id="inq-list"></div>
+    <div class="inq-actions">
+      <a class="inq-continue" id="inq-continue" href="#" target="_blank" data-no-gate="1"></a>
+      <button class="inq-close" id="inq-close" onclick="closeInqSheet()"></button>
+    </div>
+  </div>
 </body>
 </html>
