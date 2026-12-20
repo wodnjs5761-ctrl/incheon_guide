@@ -1814,20 +1814,20 @@ function openTerminalLink() {
   const OPEN_TXT = {
     ko: { open: '🟢 지금 영업 중', until: '오늘 20:00까지', closed: '🟠 지금은 영업시간이 아닙니다', today: '오늘 {t} 오픈', tomorrow: '내일 {t} 오픈',
           hours: '평일 06:00~20:00 · 주말 08:00~20:00 (T1·T2 동일)',
-          after: '반납하실 경우 주차 후 차량 키를 <strong>흰색 키박스</strong>에 넣어 주세요.',
-          oneway: '다른 지점에서 대여한 편도 반납 차량은 키를 차 안에 두세요.', link: '키박스 위치 보기 ›' },
+          after: '반납하실 경우 아래 구역에 주차한 뒤 차량 키를 <strong>흰색 키박스</strong>에 넣어 주세요.<br>· T1: 지하 3층 <strong>H35 구역</strong> (H35-10 기둥)<br>· T2: 지하 1층 <strong>119 구역</strong> (벽면)',
+          oneway: '다른 지점에서 대여한 편도 반납 차량도 같은 방법으로 반납해 주세요.', link: '키박스 위치 보기 ›' },
     en: { open: '🟢 Open now', until: 'until 20:00 today', closed: '🟠 We are closed now', today: 'Opens today at {t}', tomorrow: 'Opens tomorrow at {t}',
           hours: 'Weekdays 06:00–20:00 · Weekends 08:00–20:00 (T1 & T2)',
-          after: 'To return the car, park and drop the car key into the <strong>white keybox</strong>.',
-          oneway: 'One-way returns rented from another branch: leave the key inside the car.', link: 'See keybox location ›' },
+          after: 'To return the car, park in the area below and drop the car key into the <strong>white keybox</strong>.<br>· T1: B3, <strong>Area H35</strong> (pillar H35-10)<br>· T2: B1, <strong>Area 119</strong> (on the wall)',
+          oneway: 'One-way returns rented from another branch: please return the same way.', link: 'See keybox location ›' },
     ja: { open: '🟢 営業中', until: '本日20:00まで', closed: '🟠 ただいま営業時間外です', today: '本日{t}開店', tomorrow: '明日{t}開店',
           hours: '平日 06:00〜20:00・週末 08:00〜20:00（T1・T2共通）',
-          after: 'ご返却の際は、駐車後に車の鍵を<strong>白いキーボックス</strong>に入れてください。',
-          oneway: '他店舗でレンタルした乗り捨て返却車両は、鍵を車内に置いてください。', link: 'キーボックスの場所を見る ›' },
+          after: 'ご返却の際は、下記エリアに駐車後、車の鍵を<strong>白いキーボックス</strong>に入れてください。<br>・T1：地下3階 <strong>H35エリア</strong>（H35-10番柱）<br>・T2：地下1階 <strong>119エリア</strong>（壁面）',
+          oneway: '他店舗でレンタルした乗り捨て返却車両も同じ方法でご返却ください。', link: 'キーボックスの場所を見る ›' },
     zh: { open: '🟢 營業中', until: '今日營業至 20:00', closed: '🟠 目前非營業時間', today: '今日 {t} 開始營業', tomorrow: '明日 {t} 開始營業',
           hours: '平日 06:00~20:00・週末 08:00~20:00（T1、T2 相同）',
-          after: '還車時，請停好車後將車鑰匙投入<strong>白色鑰匙櫃</strong>。',
-          oneway: '從其他分店租借的甲租乙還車輛，請將鑰匙留在車內。', link: '查看鑰匙櫃位置 ›' }
+          after: '還車時，請停放在下列區域後，將車鑰匙投入<strong>白色鑰匙櫃</strong>。<br>・T1：地下3樓 <strong>H35 區</strong>（H35-10 號柱子）<br>・T2：地下1樓 <strong>119 區</strong>（牆面）',
+          oneway: '從其他分店租借的甲租乙還車輛，也請以相同方式還車。', link: '查看鑰匙櫃位置 ›' }
   };
   function koreaNow() {
     // 기기 시간대와 상관없이 한국 시간(UTC+9)으로 계산
