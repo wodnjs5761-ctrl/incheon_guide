@@ -80,6 +80,18 @@
     .psi b { display: block; font-size: 25px; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .wheel { font-size: 14px; font-weight: 800; margin: 14px 0 0; }
     .num { width: 26px; height: 26px; border-radius: 50%; background: #ed1c24; color: #fff; font-weight: 800; font-size: 14px; line-height: 22px; text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+    .scope { background: #eef4ff; color: #1e3a8a; border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; }
+    .tabs { display: flex; background: #f3f4f6; border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+    .tabs button { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 44px; font-size: 14.5px; font-weight: 700; color: #555; cursor: pointer; }
+    .tabs button[aria-selected=true] { background: #fff; color: #111; box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+    .fromto { display: flex; gap: 8px; align-items: flex-end; }
+    .fromto .field { flex: 1; min-width: 0; margin-top: 0; }
+    .fromto .arrow { font-weight: 800; padding-bottom: 13px; }
+    .rt { display: block; width: 100%; text-align: left; border: 2px solid #e5e7eb; background: #fff; border-radius: 14px; padding: 12px 14px; margin-top: 10px; cursor: pointer; color: #222; }
+    .rt.on { border-color: #ed1c24; background: #fff7f7; }
+    .rt b { display: block; font-size: 14.5px; line-height: 1.5; }
+    .rt small { font-size: 13px; color: #555; }
+    [hidden] { display: none !important; }
     .src { font-size: 12px; color: #666; line-height: 1.6; }
   </style>
 </head>
@@ -104,12 +116,28 @@
 
     <section class="card">
       <h2 data-t="find_h"></h2>
-      <button class="btn red" id="locate" data-t="locate"></button>
+      <p class="note scope" data-t="scope"></p>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-route" data-t="tab_route"></button>
+        <button role="tab" id="tab-near" data-t="tab_near"></button>
+      </div>
+      <div id="pane-route">
+        <div class="fromto">
+          <label class="field"><span data-t="from"></span><select id="from"></select></label>
+          <span class="arrow" aria-hidden="true">→</span>
+          <label class="field"><span data-t="to"></span><select id="to"></select></label>
+        </div>
+        <div id="routes"></div>
+      </div>
+      <div id="pane-near">
+        <button class="btn red" id="locate" data-t="locate"></button>
+        <label class="field"><span data-t="road"></span><select id="road"></select></label>
+      </div>
       <p class="status" id="status" role="status"></p>
-      <label class="field"><span data-t="road"></span><select id="road"></select></label>
       <div id="map"></div>
-      <p class="warn" data-t="dir_warn"></p>
+      <p class="warn" id="dir-warn"></p>
       <div id="list"></div>
+      <p class="note" id="private"></p>
       <p class="note" data-t="find_note"></p>
     </section>
 
@@ -139,6 +167,7 @@
 
   <script src="leaflet/leaflet.js"></script>
   <script src="stations.js"></script>
+  <script src="route.js"></script>
   <script src="cars.js"></script>
   <script src="tire.js"></script>
 </body>

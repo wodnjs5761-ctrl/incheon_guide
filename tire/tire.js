@@ -5,10 +5,14 @@ ko: {
  stop_h:'🛑 이런 경우에는 운전하지 마세요', stop_l:['타이어가 눈에 띄게 주저앉아 있다','핸들이 한쪽으로 쏠리거나 떨림·소음이 있다','한 바퀴만 유독 낮거나, 숫자가 계속 떨어진다'],
  stop_p:'펑크일 수 있습니다. 비상등을 켜고 안전한 곳에 세운 뒤, 차 밖 안전한 곳에서 긴급출동을 요청해 주세요.', call:'📞 긴급출동 1588-1230 (1번)',
  find_h:'📍 가까운 휴게소 찾기', locate:'내 위치에서 가까운 곳 찾기', road:'고속도로 선택', all:'전체 고속도로',
+ scope:'한국도로공사 관할 고속도로의 휴게소만 표시됩니다. 정안알밤·가평·송산포도 같은 민자고속도로 휴게소는 나오지 않습니다.',
+ tab_route:'내 경로로 찾기', tab_near:'내 주변에서 찾기', from:'출발', to:'도착', here:'📍 내 위치', pick:'선택', s_same:'출발지와 도착지를 다르게 선택해 주세요.', s_none:'이 경로에는 표시할 휴게소가 없습니다. 다른 경로를 선택하거나 내 주변에서 찾아 주세요.', s_route:n=>'가는 방향의 휴게소 '+n+'곳을 지나는 순서대로 보여드립니다.',
+ total:(k,n)=>'약 '+k+'km · 휴게소 '+n+'곳', rt_warn:'목록은 가는 방향의 휴게소만 보여줍니다. 내비게이션 경로가 다르면 지나는 고속도로가 같은 경로를 골라 주세요.',
+ priv:(r,x)=>r+'에는 민자 휴게소('+x+')가 있습니다. 공기압 점검기가 있는지 확인되지 않아 목록에서 뺐습니다.',
  dir_warn:'고속도로에서는 반대 방향 휴게소로 건너갈 수 없습니다. 반드시 내가 가는 방향의 휴게소를 선택해 주세요.',
- find_note:'거리는 직선거리이며 실제 주행 거리는 더 길 수 있습니다. 공기압 점검기가 있는 휴게소만 표시합니다. 기기 고장·점검 여부는 휴게소에 전화로 확인해 주세요. 휴대폰 조작은 정차 후 또는 동승자가 해 주세요.',
- s_wait:'위치를 확인하고 있습니다…', s_ok:'내 위치에서 가까운 순서입니다.', s_deny:'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용하거나 아래에서 고속도로를 선택해 주세요.', s_fail:'위치를 확인하지 못했습니다. 다시 누르거나 아래에서 고속도로를 선택해 주세요.', s_far:'현재 위치가 한국이 아닌 것으로 보입니다. 아래에서 고속도로를 선택해 주세요.',
- naver:'네이버지도', kakaomap:'카카오맵', tel:'전화', toward:d=>d+' 방향', both:'양방향', sa:n=>n+'휴게소', roadn:(no,n)=>n+' ('+no+'번)', me:'내 위치',
+ find_note:'거리는 대략적인 값이며 실제 주행 거리와 다를 수 있습니다. 공기압 점검기가 있는 휴게소만 표시합니다. 기기 고장·점검 여부는 휴게소에 전화로 확인해 주세요. 휴대폰 조작은 정차 후 또는 동승자가 해 주세요.',
+ s_wait:'위치를 확인하고 있습니다…', s_ok:'내 위치에서 가까운 순서입니다.', s_deny:'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용하거나 출발지나 고속도로를 직접 선택해 주세요.', s_fail:'위치를 확인하지 못했습니다. 다시 누르거나 출발지나 고속도로를 직접 선택해 주세요.', s_far:'현재 위치가 한국이 아닌 것으로 보입니다. 출발지나 고속도로를 직접 선택해 주세요.',
+ naver:'네이버지도', kakaomap:'카카오맵', tel:'전화', toward:d=>d+' 방향', both:'양방향', sa:n=>n+'휴게소', roadn:(no,n)=>n+' ('+no+'번)', roadno:no=>no+'번', me:'내 위치',
  how_h:'🔧 공기 넣는 방법', how_l:['휴게소의 공기압 점검기(공기 주입기) 옆에 주차합니다. 주유소나 주차장 한쪽에 있는 경우가 많습니다.','운전석 문을 열고 문 옆 기둥의 스티커에서 적정 공기압(psi)을 확인합니다.','타이어의 공기 주입구 뚜껑을 돌려서 뺍니다.','기계의 + / − 버튼으로 목표 공기압을 맞춥니다.','호스 끝을 주입구에 바람 새는 소리가 나지 않게 꾹 끼웁니다. 자동으로 들어가고, 다 되면 알림음이 납니다.','네 바퀴 모두 같은 방법으로 넣고 뚜껑을 닫습니다.','출발 후 잠시 주행하면 경고등이 꺼집니다. 꺼지지 않거나 다시 켜지면 연락해 주세요.'],
  how_w:'주행 직후에는 타이어가 따뜻해 실제보다 4~6psi 높게 표시됩니다. 숫자가 높아 보여도 공기를 빼지 마세요. 기계마다 사용법이 조금 다를 수 있습니다.',
  car_h:'🚗 내 차 적정 공기압', car_ph:'차량 이름 입력 (예: K5)', none:'목록에 없는 차량입니다. 운전석 문 옆 스티커를 확인해 주세요.',
@@ -25,10 +29,14 @@ en: {
  stop_h:'🛑 Do not drive if:', stop_l:['A tire looks clearly flat or sagging','The car pulls to one side, shakes or makes unusual noise','One tire is much lower than the others, or keeps dropping'],
  stop_p:'It may be a puncture. Turn on the hazard lights, stop in a safe place, wait outside the car away from traffic, and call roadside assistance.', call:'📞 Roadside assistance 1588-1230 (press 1)',
  find_h:'📍 Find a nearby rest area', locate:'Find the nearest from my location', road:'Choose your expressway', all:'All expressways',
+ scope:'Only rest areas on expressways managed by Korea Expressway Corporation are shown. Rest areas on privately operated expressways (such as Jeongan Albam, Gapyeong and Songsan Podo) are not included.',
+ tab_route:'Along my route', tab_near:'Near me', from:'From', to:'To', here:'📍 My location', pick:'Select', s_same:'Choose two different places.', s_none:'There are no rest areas to show on this route. Choose another route or search near you.', s_route:n=>n+' rest area(s) in your direction, in the order you will pass them.',
+ total:(k,n)=>'About '+k+' km · '+n+' rest area(s)', rt_warn:'Only rest areas in your driving direction are listed. If your navigation takes a different road, choose the route with the same expressways.',
+ priv:(r,x)=>r+' also has privately operated rest areas ('+x+'). They are not listed because we could not confirm they have a tire inflator.',
  dir_warn:'You cannot cross to a rest area on the opposite side of an expressway. Choose one in the direction you are driving.',
- find_note:'Distances are straight-line; the actual drive may be longer. Only rest areas with a tire inflator are shown. Call the rest area to check that the machine is working. Use your phone only when parked, or ask a passenger.',
- s_wait:'Checking your location…', s_ok:'Sorted by distance from you.', s_deny:'Location access is off. Allow it in your browser settings, or choose your expressway below.', s_fail:'We could not get your location. Try again, or choose your expressway below.', s_far:'You do not seem to be in Korea right now. Choose an expressway below.',
- naver:'Naver Map', kakaomap:'KakaoMap', tel:'Call', toward:d=>'Toward '+rom(d)+' ('+d+')', both:'Both directions', sa:n=>rom(n)+' Rest Area ('+n+')', roadn:(no,n)=>'Route '+no+' · '+rom(n.replace(/선$/,''))+' Line', me:'You',
+ find_note:'Distances are approximate and may differ from the actual drive. Only rest areas with a tire inflator are shown. Call the rest area to check that the machine is working. Use your phone only when parked, or ask a passenger.',
+ s_wait:'Checking your location…', s_ok:'Sorted by distance from you.', s_deny:'Location access is off. Allow it in your browser settings, or choose a starting city or expressway instead.', s_fail:'We could not get your location. Try again, or choose a starting city or expressway instead.', s_far:'You do not seem to be in Korea right now. Choose a starting city or expressway instead.',
+ naver:'Naver Map', kakaomap:'KakaoMap', tel:'Call', toward:d=>'Toward '+rom(d)+' ('+d+')', both:'Both directions', sa:n=>rom(n)+' Rest Area ('+n+')', roadn:(no,n)=>'Route '+no+' · '+rom(n.replace(/선$/,''))+' Line', roadno:no=>'Route '+no, me:'You',
  how_h:'🔧 How to add air', how_l:['Park next to the tire inflator (공기압 점검기). It is often near the gas station or at one side of the parking lot.','Open the driver’s door and find the recommended pressure (psi) on the sticker on the door pillar.','Unscrew the valve cap on the tire.','Set the target pressure with the + / − buttons.','Push the hose firmly onto the valve until the hissing stops. It fills automatically and beeps when done.','Repeat for all four tires and put the caps back on.','The light turns off after a short drive. If it stays on or comes back, contact us.'],
  how_w:'Right after driving, tires are warm and read 4–6 psi higher than they really are. Do not let air out even if the number looks high. Machines may differ slightly.',
  car_h:'🚗 Recommended pressure for my car', car_ph:'Car name (e.g. K5)', none:'This car is not on our list. Check the sticker next to the driver’s door.',
@@ -45,10 +53,14 @@ ja: {
  stop_h:'🛑 次の場合は運転しないでください', stop_l:['タイヤが目に見えてつぶれている','ハンドルが片側に取られる、振動や異音がある','1本だけ極端に低い、または数値が下がり続ける'],
  stop_p:'パンクの可能性があります。ハザードランプをつけて安全な場所に停車し、車外の安全な場所で緊急出動を依頼してください。', call:'📞 緊急出動 1588-1230（1番）',
  find_h:'📍 近くのサービスエリアを探す', locate:'現在地から近い場所を探す', road:'高速道路を選択', all:'すべての高速道路',
+ scope:'韓国道路公社が管理する高速道路のサービスエリアのみ表示します。民間運営の高速道路（チョンアンアルバム、カピョン、ソンサンポドなど）のサービスエリアは表示されません。',
+ tab_route:'ルートから探す', tab_near:'現在地から探す', from:'出発', to:'到着', here:'📍 現在地', pick:'選択', s_same:'出発地と到着地は別の場所を選んでください。', s_none:'このルートには表示できるサービスエリアがありません。別のルートを選ぶか、現在地から探してください。', s_route:n=>'進行方向のサービスエリア'+n+'か所を、通過する順に表示しています。',
+ total:(k,n)=>'約'+k+'km・サービスエリア'+n+'か所', rt_warn:'進行方向のサービスエリアのみ表示しています。カーナビのルートが異なる場合は、同じ高速道路を通るルートを選んでください。',
+ priv:(r,x)=>r+'には民間運営のサービスエリア（'+x+'）もありますが、空気入れの有無を確認できていないため表示していません。',
  dir_warn:'高速道路では反対方向のサービスエリアへ渡ることはできません。必ず進行方向のサービスエリアを選んでください。',
- find_note:'距離は直線距離です。実際の走行距離はこれより長い場合があります。空気入れがあるサービスエリアのみ表示しています。機械の故障や点検については、電話でご確認ください。携帯電話の操作は停車後、または同乗者が行ってください。',
- s_wait:'現在地を確認しています…', s_ok:'現在地から近い順です。', s_deny:'位置情報がオフになっています。ブラウザの設定で許可するか、下から高速道路を選んでください。', s_fail:'現在地を確認できませんでした。もう一度押すか、下から高速道路を選んでください。', s_far:'現在地が韓国ではないようです。下から高速道路を選んでください。',
- naver:'NAVERマップ', kakaomap:'カカオマップ', tel:'電話', toward:d=>rom(d)+'（'+d+'）方面', both:'両方向', sa:n=>rom(n)+' サービスエリア（'+n+'）', roadn:(no,n)=>'高速'+no+'号線・'+rom(n.replace(/선$/,''))+'線', me:'現在地',
+ find_note:'距離はおおよその値で、実際の走行距離とは異なる場合があります。空気入れがあるサービスエリアのみ表示しています。機械の故障や点検については、電話でご確認ください。携帯電話の操作は停車後、または同乗者が行ってください。',
+ s_wait:'現在地を確認しています…', s_ok:'現在地から近い順です。', s_deny:'位置情報がオフになっています。ブラウザの設定で許可するか、出発地または高速道路を直接選んでください。', s_fail:'現在地を確認できませんでした。もう一度押すか、出発地または高速道路を直接選んでください。', s_far:'現在地が韓国ではないようです。出発地または高速道路を直接選んでください。',
+ naver:'NAVERマップ', kakaomap:'カカオマップ', tel:'電話', toward:d=>rom(d)+'（'+d+'）方面', both:'両方向', sa:n=>rom(n)+' サービスエリア（'+n+'）', roadn:(no,n)=>'高速'+no+'号線・'+rom(n.replace(/선$/,''))+'線', roadno:no=>'高速'+no+'号線', me:'現在地',
  how_h:'🔧 空気の入れ方', how_l:['空気入れ（공기압 점검기）の横に駐車します。ガソリンスタンド付近や駐車場の端にあることが多いです。','運転席のドアを開け、ドア横の柱のステッカーで適正空気圧（psi）を確認します。','タイヤのバルブキャップを回して外します。','＋／−ボタンで目標の空気圧に合わせます。','空気が漏れる音がしなくなるまで、ホースの先をバルブにしっかり差し込みます。自動で入り、終わると音が鳴ります。','4本とも同じ手順で入れ、キャップを閉めます。','少し走行すると警告灯が消えます。消えない場合や再び点灯した場合はご連絡ください。'],
  how_w:'走行直後はタイヤが温まっているため、実際より4〜6psi高く表示されます。数値が高く見えても空気を抜かないでください。機械により操作が多少異なる場合があります。',
  car_h:'🚗 お車の適正空気圧', car_ph:'車種名（例：K5）', none:'一覧にない車種です。運転席ドア横のステッカーをご確認ください。',
@@ -65,10 +77,14 @@ zh: {
  stop_h:'🛑 有以下情況請勿行駛', stop_l:['輪胎明顯塌陷','方向盤偏向一側，或有震動、異音','只有一個輪胎特別低，或數值持續下降'],
  stop_p:'可能是爆胎或漏氣。請打開雙黃燈，停在安全的地方，並在車外的安全處等候，撥打道路救援電話。', call:'📞 道路救援 1588-1230（按1）',
  find_h:'📍 尋找附近的休息站', locate:'從我的位置尋找最近的休息站', road:'選擇高速公路', all:'所有高速公路',
+ scope:'僅顯示韓國道路公社管理的高速公路休息站。民營高速公路（如 Jeongan Albam、Gapyeong、Songsan Podo）的休息站不會顯示。',
+ tab_route:'依路線尋找', tab_near:'在我附近尋找', from:'出發', to:'抵達', here:'📍 我的位置', pick:'請選擇', s_same:'請選擇不同的出發地與目的地。', s_none:'此路線沒有可顯示的休息站。請選擇其他路線，或在您附近尋找。', s_route:n=>'依經過順序顯示行駛方向的 '+n+' 個休息站。',
+ total:(k,n)=>'約 '+k+' 公里・'+n+' 個休息站', rt_warn:'僅顯示行駛方向的休息站。若導航路線不同，請選擇經過相同高速公路的路線。',
+ priv:(r,x)=>r+' 另有民營休息站（'+x+'），因尚未確認是否設有打氣機，故未列出。',
  dir_warn:'在高速公路上無法前往對向的休息站，請務必選擇行駛方向的休息站。',
- find_note:'距離為直線距離，實際行駛距離可能更長。僅顯示設有打氣機的休息站。機器是否正常，請致電休息站確認。請在停車後或由同行者操作手機。',
- s_wait:'正在確認您的位置…', s_ok:'依距離由近到遠排列。', s_deny:'定位權限已關閉。請在瀏覽器設定中允許定位，或在下方選擇高速公路。', s_fail:'無法取得您的位置。請再試一次，或在下方選擇高速公路。', s_far:'您目前似乎不在韓國。請在下方選擇高速公路。',
- naver:'NAVER 地圖', kakaomap:'KakaoMap', tel:'電話', toward:d=>'往 '+rom(d)+'（'+d+'）方向', both:'雙向', sa:n=>rom(n)+' 休息站（'+n+'）', roadn:(no,n)=>'高速公路 '+no+' 號・'+rom(n.replace(/선$/,''))+' 線', me:'我的位置',
+ find_note:'距離為概略值，可能與實際行駛距離不同。僅顯示設有打氣機的休息站。機器是否正常，請致電休息站確認。請在停車後或由同行者操作手機。',
+ s_wait:'正在確認您的位置…', s_ok:'依距離由近到遠排列。', s_deny:'定位權限已關閉。請在瀏覽器設定中允許定位，或直接選擇出發地或高速公路。', s_fail:'無法取得您的位置。請再試一次，或直接選擇出發地或高速公路。', s_far:'您目前似乎不在韓國。請直接選擇出發地或高速公路。',
+ naver:'NAVER 地圖', kakaomap:'KakaoMap', tel:'電話', toward:d=>'往 '+rom(d)+'（'+d+'）方向', both:'雙向', sa:n=>rom(n)+' 休息站（'+n+'）', roadn:(no,n)=>'高速公路 '+no+' 號・'+rom(n.replace(/선$/,''))+' 線', roadno:no=>'高速公路 '+no+' 號', me:'我的位置',
  how_h:'🔧 如何打氣', how_l:['將車停在打氣機（공기압 점검기）旁，通常在加油站附近或停車場一側。','打開駕駛座車門，從門旁柱子上的貼紙確認建議胎壓（psi）。','轉開輪胎的氣嘴蓋。','用 + / − 按鈕設定目標胎壓。','將氣管前端用力壓在氣嘴上，直到沒有漏氣聲。機器會自動打氣，完成後會發出提示音。','四個輪胎都以相同方式打氣，並蓋回氣嘴蓋。','行駛一小段路後警示燈會熄滅。若未熄滅或再次亮起，請與我們聯絡。'],
  how_w:'剛行駛完輪胎較熱，顯示的數值會比實際高 4~6 psi。即使數字看起來偏高，也請勿放氣。各機器的操作方式可能略有不同。',
  car_h:'🚗 我的車建議胎壓', car_ph:'輸入車名（例：K5）', none:'此車款不在清單中，請查看駕駛座車門旁的貼紙。',
@@ -114,6 +130,7 @@ function rom(s) {
 }
 
 const $ = id => document.getElementById(id);
+let mode = 'route', plans = [], plan = 0;
 let lang = 'ko', me = null, picked = null, map = null, layer = null, statusKey = '';
 const track = (n, p) => { try { gtag('event', n, Object.assign({ lang: lang }, p || {})); } catch (e) {} };
 const label = s => T[lang].sa(s[0]);
@@ -155,46 +172,89 @@ function stationCard(s, dist, no) {
   return d;
 }
 
-function render() {
+const roadShort = x => lang === 'ko' ? x.n : T[lang].roadno(x.no);
+function visible() {
+  if (mode === 'route') { const p = plans[plan]; return p ? p.list.map(x => ({ s: x.s, d: x.d })) : []; }
   const road = $('road').value;
-  let rows = STATIONS.filter(s => !road || s[3] === road).map(s => ({ s: s, d: me ? km(me, [s[4], s[5]]) : null }));
-  if (me) rows.sort((a, b) => a.d - b.d);
-  let top = me ? rows.slice(0, 6) : (road ? rows : []);
-  if (picked) { const p = rows.find(r => r.s === picked); if (p) top = [p].concat(top.filter(r => r !== p)); }
-  $('list').replaceChildren(...top.map((r, i) => stationCard(r.s, r.d, me ? i + 1 : 0)));
+  const rows = STATIONS.filter(s => !road || s[3] === road).map(s => ({ s: s, d: me ? km(me, [s[4], s[5]]) : null }));
+  return me ? rows.sort((a, b) => a.d - b.d) : rows;
+}
+function render() {
+  const t = T[lang], rows = visible(), numbered = mode === 'route' || !!me;
+  let top = mode === 'route' ? rows : me ? rows.slice(0, 6) : ($('road').value ? rows : []);
+  if (picked && mode === 'near') { const p = rows.find(r => r.s === picked); if (p) top = [p].concat(top.filter(r => r !== p)); }
+  $('tab-route').setAttribute('aria-selected', mode === 'route'); $('tab-near').setAttribute('aria-selected', mode === 'near');
+  $('pane-route').hidden = mode !== 'route'; $('pane-near').hidden = mode !== 'near';
+  $('dir-warn').textContent = mode === 'route' ? t.rt_warn : t.dir_warn;
+  $('dir-warn').hidden = mode === 'route' && !plans.length;
+  $('list').replaceChildren(...top.map((r, i) => stationCard(r.s, r.d, numbered ? i + 1 : 0)));
+  $('routes').replaceChildren(...(mode === 'route' ? plans : []).map((p, i) => {
+    const b = el('button', 'rt' + (i === plan ? ' on' : '')); b.setAttribute('aria-pressed', i === plan);
+    const names = p.roads.filter(x => x.r.no && x.km > 4).map(x => roadShort(x.r)).filter((n, k, a) => n !== a[k - 1]);
+    b.append(el('b', '', names.join(' → ')), el('small', '', t.total(Math.round(p.km / 5) * 5, p.list.length)));
+    b.onclick = () => { plan = i; showPlan(); track('tire_route', { action: 'alternative' }); };
+    return b;
+  }));
+  const priv = mode === 'route' && plans[plan] ? plans[plan].roads.filter(x => x.r.x && x.km > 4) : [];
+  $('private').replaceChildren(...priv.map(x => el('span', '', t.priv(roadShort(x.r), lang === 'ko' ? x.r.x : x.r.x.split(', ').map(rom).join(', ')) + ' ')));
+  $('private').hidden = !priv.length;
   if (!map) return;
   layer.clearLayers();
+  if (mode === 'route' && plans[plan]) L.polyline(plans[plan].line, { color: '#2563eb', weight: 4, opacity: .45, dashArray: '8 8' }).addTo(layer);
   rows.forEach(r => {
-    const i = me ? top.indexOf(r) : -1, at = [r.s[4], r.s[5]];
+    const i = numbered ? top.indexOf(r) : -1, at = [r.s[4], r.s[5]];
     const m = i > -1 ? L.marker(at, { icon: L.divIcon({ className: '', html: '<div class="num">' + (i + 1) + '</div>', iconSize: [26, 26] }), zIndexOffset: 500 - i })
                      : L.circleMarker(at, { radius: 7, color: '#fff', weight: 2, fillColor: '#ed1c24', fillOpacity: .85 });
     m.bindTooltip(label(r.s) + ' · ' + dirLabel(r.s));
-    m.on('click', () => { picked = r.s; render(); $('list').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    m.on('click', () => {
+      picked = r.s; render();
+      const k = mode === 'route' ? top.indexOf(r) : 0, c = $('list').children[k]; if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
     m.addTo(layer);
   });
-  if (me) L.circleMarker(me, { radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).bindTooltip(T[lang].me, { permanent: true, direction: 'top', offset: [0, -8] }).addTo(layer);
-  return rows;
+  if (me && (mode === 'near' || $('from').value === 'me')) L.circleMarker(me, { radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).bindTooltip(t.me, { permanent: true, direction: 'top', offset: [0, -8] }).addTo(layer);
 }
 function fit() {
   if (!map) return;
-  const road = $('road').value;
-  let pts = STATIONS.filter(s => !road || s[3] === road).map(s => [s[4], s[5]]);
-  if (me) pts = pts.sort((a, b) => km(me, a) - km(me, b)).slice(0, 6).concat([me]);
+  let pts = mode === 'route' && plans[plan] ? plans[plan].line : (mode === 'route' ? STATIONS : visible().map(r => r.s)).map(s => [s[4], s[5]]);
+  if (mode === 'near' && me) pts = pts.slice(0, 6).concat([me]);
   if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 13 });
 }
 
-function setStatus(k) { statusKey = k; $('status').textContent = k ? T[lang][k] : ''; $('status').className = 'status' + (/deny|fail|far/.test(k) ? ' err' : ''); }
-$('locate').onclick = () => {
+let statusArg = 0;
+function setStatus(k, n) {
+  statusKey = k; statusArg = n || 0; const v = k ? T[lang][k] : '';
+  $('status').textContent = typeof v === 'function' ? v(statusArg) : v; $('status').className = 'status' + (/deny|fail|far|same|none/.test(k) ? ' err' : '');
+}
+function locate(done) {
   if (!navigator.geolocation) return setStatus('s_fail');
   setStatus('s_wait');
   navigator.geolocation.getCurrentPosition(p => {
     const at = [p.coords.latitude, p.coords.longitude];
     if (at[0] < 32.9 || at[0] > 39 || at[1] < 124.5 || at[1] > 132) { track('tire_find', { action: 'outside' }); return setStatus('s_far'); }
-    me = at; picked = null; $('road').value = ''; setStatus('s_ok'); render(); fit(); track('tire_find', { action: 'located' });
+    me = at; track('tire_find', { action: 'located' }); done();
   }, e => { setStatus(e.code === 1 ? 's_deny' : 's_fail'); track('tire_find', { action: e.code === 1 ? 'denied' : 'failed' }); },
   { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
-};
+}
+$('locate').onclick = () => locate(() => { if (mode !== 'near') return; picked = null; $('road').value = ''; setStatus('s_ok'); render(); fit(); });
 $('road').onchange = () => { picked = null; render(); fit(); };
+
+function showPlan() { const n = plans[plan] ? plans[plan].list.length : 0; setStatus(n ? 's_route' : 's_none', n); render(); fit(); }
+function planRoute() {
+  const f = $('from').value, g = $('to').value;
+  plans = []; plan = 0; picked = null;
+  if (f === '' || g === '') { setStatus(''); render(); return fit(); }
+  if (f === g) { setStatus('s_same'); return render(); }
+  const at = v => v === 'me' ? me : [CITIES[v][4], CITIES[v][5]];
+  if (!at(f)) { render(); return locate(() => { if (mode === 'route') planRoute(); }); }
+  plans = Route.find(at(f), at(g)); showPlan();
+  track('tire_route', { action: 'search', from: f === 'me' ? 'me' : CITIES[f][0], to: CITIES[g][0] });
+}
+$('from').onchange = () => { if ($('from').value === 'me') me = null; planRoute(); };
+$('to').onchange = planRoute;
+function setMode(m) { mode = m; picked = null; if (m === 'route') planRoute(); else { setStatus(me ? 's_ok' : ''); render(); fit(); } }
+$('tab-route').onclick = () => setMode('route');
+$('tab-near').onclick = () => setMode('near');
 
 /* 내 차 적정 공기압 */
 let car = null;
@@ -242,7 +302,11 @@ function setLang(l) {
   const cur = $('road').value, seen = {}; STATIONS.forEach(s => { seen[s[3]] = s[2]; });
   $('road').replaceChildren(new Option(t.all, ''), ...Object.entries(seen).sort((a, b) => a[1] - b[1]).map(([n, no]) => new Option(t.roadn(no, n), n)));
   $('road').value = cur;
-  setStatus(statusKey); render(); renderCars();
+  const ci = { ko: 0, en: 1, ja: 2, zh: 3 }[l], f = $('from').value || '0', g = $('to').value;
+  const cities = () => CITIES.map((c, i) => new Option(c[ci], i));
+  $('from').replaceChildren(new Option(t.here, 'me'), ...cities()); $('from').value = f;
+  $('to').replaceChildren(new Option(t.pick, ''), ...cities()); $('to').value = g;
+  setStatus(statusKey, statusArg); render(); renderCars();
   try { localStorage.setItem('guideLang', l); } catch (e) {}
 }
 $('lang').onchange = e => { setLang(e.target.value); track('language_change', { language: e.target.value }); };
