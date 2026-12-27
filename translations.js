@@ -313,6 +313,7 @@ const guideTranslations = {
   "drv_app_sub": { en: "Google Maps doesn’t work well here", zh: "Google 地圖在韓國無法正常使用", ja: "Googleマップは韓国では正しく動作しません" },
   "drv_app_desc": { en: "Google Maps navigation does NOT work properly in Korea. Please download <strong>Naver Map</strong> or <strong>Kakao Map</strong>.", zh: "Google Maps 導航功能在韓國無法正常使用。請下載 <strong>Naver Map</strong> 或 <strong>Kakao Map</strong>。", ja: "Google Mapsのナビ機能は韓国では正常に機能しません。<strong>Naver Map</strong> または <strong>Kakao Map</strong> をインストールしてください。" },
   "drv_app_naver": { en: "Naver Map (Recommended)", zh: "Naver Map (推薦外國旅客使用)", ja: "Naver Map (外国人におすすめ)" },
+  "drv_app_kakao": { en: "KakaoMap", zh: "KakaoMap", ja: "KakaoMap" },
   "drv_etc_title": { en: "Hi-Pass & Toll Gates", zh: "Hi-Pass 與收費站 (ETC)", ja: "ハイパスと料金所 (ETC)" },
   "drv_etc_sub": { en: "Toll gate when leaving the airport", zh: "離開仁川機場時會經過收費站", ja: "仁川空港を出るときに料金所を通ります" },
   "drv_etc_warn": { en: "💡 Airport Tollgate Warning", zh: "💡 仁川機場收費站注意", ja: "💡 仁川空港料金所の注意" },
