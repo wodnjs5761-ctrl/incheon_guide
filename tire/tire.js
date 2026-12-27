@@ -1,7 +1,7 @@
 const T = {
 ko: {
  back:'스마트 가이드 홈', title:'타이어 공기압 경고등이 켜졌나요?',
- lead:'추우면 공기압이 낮아져 경고등이 켜질 수 있습니다. 휴게소에서 공기를 넣어 주세요.',
+ lead:'추우면 공기압이 낮아져 경고등이 켜질 수 있습니다. 차 안의 공기 압축기나 휴게소에서 공기를 넣어 주세요.',
  stop_h:'타이어가 주저앉았거나 차가 흔들리면 운전하지 마세요',
  call:'긴급출동 1588-1230 (1번)',
  find_h:'📍 휴게소 찾기', locate:'내 위치에서 가까운 곳 찾기', road:'고속도로 선택', all:'전체 고속도로',
@@ -13,7 +13,7 @@ ko: {
 
  s_wait:'위치를 확인하고 있습니다…', s_ok:'내 위치에서 가까운 순서입니다.', s_deny:'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용하거나 출발지나 고속도로를 직접 선택해 주세요.', s_fail:'위치를 확인하지 못했습니다. 다시 누르거나 출발지나 고속도로를 직접 선택해 주세요.', s_far:'현재 위치가 한국이 아닌 것으로 보입니다. 출발지나 고속도로를 직접 선택해 주세요.',
  naver:'네이버지도', kakaomap:'카카오맵', tel:'전화', toward:d=>d+' 방향', both:'양방향', sa:n=>n+'휴게소', roadn:(no,n)=>n+' ('+no+'번)', roadno:no=>no+'번', me:'내 위치',
- how_h:'🔧 공기 넣는 방법', h1:"'셀프 서비스 코너' 간판을 찾으세요. 주유소 옆에 있는 경우가 많습니다. 둥근 기계가 공기 주입기이며, 모양은 휴게소마다 다를 수 있습니다.", h2:"운전석 문을 열고 스티커에서 공기압(psi)을 확인하세요.", h3:"− / + 버튼으로 그 숫자를 맞추세요.", h4:"타이어 뚜껑을 돌려 빼고 호스를 꾹 끼우세요. 공기가 자동으로 들어가고, 소리가 나면 끝입니다.", h5:"네 바퀴 모두 넣고 뚜껑을 닫으세요. 잠시 달려도 경고등이 안 꺼지면 연락해 주세요.", ask:"",
+ pump_h:"🧰 차 안의 공기 압축기 쓰기", p_yes:"공기 압축기 사용", p_no:"흰색 통 사용 금지", p1:"도로를 피해 단단하고 평평한 곳에 세우고 주차 브레이크를 거세요. 트렁크 매트 아래에서 공기 압축기만 꺼내세요. 주황색 뚜껑이 달린 흰색 통(펑크 봉합제)은 쓰지 마세요.", p2:"타이어 뚜껑을 돌려 빼고 압축기 호스를 타이어에 끼우세요. 호스가 따로 있으면 압축기에 먼저 끼우세요.", p3:"전원선을 차 안의 소켓에 꽂고 시동을 거세요.", p4:"전원 스위치를 켜고 운전석 문 옆 스티커의 숫자(psi)까지 넣으세요. 10분 넘게 켜 두지 마세요.", p5:"스위치를 끄고 눈금을 확인하세요. 공기를 너무 많이 넣었으면 압력 조절 버튼을 눌러 낮추세요.", p6:"다른 타이어도 같은 방법으로 넣고 뚜껑을 닫으세요. 압축기는 제자리에 넣어 주세요.", p_clamp:"전원선 끝이 빨간색·검은색 집게라면(신형 싼타페 등) 직접 연결하지 말고 전화해 주세요.", p_w:"공기를 넣어도 29psi 이하이거나 계속 빠지면 운전하지 말고 전화해 주세요.", p_src:"현대자동차 공식 취급설명서(그랜저·쏘나타·싼타페) 기준입니다. 차종에 따라 모양이 다를 수 있습니다.", p_warm:"주행 직후에는 타이어가 따뜻해 숫자가 4~6psi 높게 나옵니다. 공기를 넣기 전부터 스티커 숫자보다 높다면 빼지 말고 그대로 두세요.", p_call:"📞 압축기가 없거나 안 되면 1588-1230 (1번)", how_h:"🔧 휴게소에서 공기 넣기", h1:"'셀프 서비스 코너' 간판을 찾으세요. 주유소 옆에 있는 경우가 많습니다. 둥근 기계가 공기 주입기이며, 모양은 휴게소마다 다를 수 있습니다.", h2:"운전석 문을 열고 스티커에서 공기압(psi)을 확인하세요.", h3:"− / + 버튼으로 그 숫자를 맞추세요.", h4:"타이어 뚜껑을 돌려 빼고 호스를 꾹 끼우세요. 공기가 자동으로 들어가고, 소리가 나면 끝입니다.", h5:"네 바퀴 모두 넣고 뚜껑을 닫으세요. 잠시 달려도 경고등이 안 꺼지면 연락해 주세요.", ask:"",
  how_w:'주행 직후에는 타이어가 따뜻해 실제보다 4~6psi 높게 표시됩니다. 숫자가 높아 보여도 공기를 빼지 마세요. 기계마다 사용법이 조금 다를 수 있습니다.',
  car_h:'🚗 내 차 공기압', car_ph:'차량 이름 입력 (예: K5)', none:'목록에 없는 차량입니다. 운전석 문 옆 스티커를 확인해 주세요.',
  summer:'봄·여름·가을', winter:'겨울', front:'앞', rear:'뒤', wheel:w=>'휠 '+w,
@@ -25,7 +25,7 @@ ko: {
 },
 en: {
  back:'Smart Guide home', title:'Is the tire pressure warning light on?',
- lead:'Cold weather lowers tire pressure. Add air at a rest area.',
+ lead:'Cold weather lowers tire pressure. Add air with the pump in your car or at a rest area.',
  stop_h:'Flat tire or shaking? Do not drive',
  call:'Call roadside assistance 1588-1230 (press 1)',
  find_h:'📍 Find a rest area', locate:'Find the nearest from my location', road:'Choose your expressway', all:'All expressways',
@@ -37,7 +37,7 @@ en: {
 
  s_wait:'Checking your location…', s_ok:'Sorted by distance from you.', s_deny:'Location access is off. Allow it in your browser settings, or choose a starting city or expressway instead.', s_fail:'We could not get your location. Try again, or choose a starting city or expressway instead.', s_far:'You do not seem to be in Korea right now. Choose a starting city or expressway instead.',
  naver:'Naver Map', kakaomap:'KakaoMap', tel:'Call', toward:d=>'Toward '+rom(d)+' ('+d+')', both:'Both directions', sa:n=>rom(n)+' Rest Area ('+n+')', roadn:(no,n)=>'Route '+no+' · '+rom(n.replace(/선$/,''))+' Line', roadno:no=>'Route '+no, me:'You',
- how_h:'🔧 How to add air', h1:"Look for this sign: 셀프 서비스 코너 (Self-Service Corner). It is often next to the gas station. The round machine is the tire inflator. It may look different at each rest area.", h2:"Open the driver’s door and find the psi number on the sticker.", h3:"Press − / + to set that number.", h4:"Unscrew the valve cap and push the hose on firmly. It fills automatically and beeps when done.", h5:"Do all 4 tires and put the caps back. If the light stays on after a short drive, contact us.", ask:"Can’t find it? Show this to the staff",
+ pump_h:"🧰 Use the air pump in your car", p_yes:"Use the air pump", p_no:"Do NOT use the white bottle", p1:"Park away from the road on firm, flat ground and set the parking brake. Take only the air pump from under the trunk floor. Do not use the white bottle with the orange cap (puncture sealant).", p2:"Unscrew the valve cap and connect the pump hose to the tire. If the hose is separate, attach it to the pump first.", p3:"Plug the cable into the power socket in the car and start the engine.", p4:"Switch the pump on and fill to the psi number on the sticker by the driver’s door. Do not run it for more than 10 minutes.", p5:"Switch the pump off to read the pressure. If you added too much air, press the pressure release button.", p6:"Do the other tires the same way and put the caps back. Return the pump to the trunk.", p_clamp:"If the cable ends in red and black clamps (for example, the new Santa Fe), do not connect it yourself. Call us.", p_w:"If a tire stays at 29 psi or below, or keeps losing air, do not drive. Call us.", p_src:"Based on Hyundai’s official owner’s manuals (Grandeur, Sonata, Santa Fe). The pump may look different in other cars.", p_warm:"Right after driving, tires are warm and read 4–6 psi higher. If the number is already above the sticker before you add air, leave it as it is.", p_call:"📞 No pump or not working? 1588-1230 (press 1)", how_h:"🔧 Add air at a rest area", h1:"Look for this sign: 셀프 서비스 코너 (Self-Service Corner). It is often next to the gas station. The round machine is the tire inflator. It may look different at each rest area.", h2:"Open the driver’s door and find the psi number on the sticker.", h3:"Press − / + to set that number.", h4:"Unscrew the valve cap and push the hose on firmly. It fills automatically and beeps when done.", h5:"Do all 4 tires and put the caps back. If the light stays on after a short drive, contact us.", ask:"Can’t find it? Show this to the staff",
  how_w:'Right after driving, tires are warm and read 4–6 psi higher than they really are. Do not let air out even if the number looks high. Machines may differ slightly.',
  car_h:'🚗 Pressure for my car', car_ph:'Car name (e.g. K5)', none:'This car is not on our list. Check the sticker next to the driver’s door.',
  summer:'Spring–Autumn', winter:'Winter', front:'Front', rear:'Rear', wheel:w=>w+' wheels',
@@ -49,7 +49,7 @@ en: {
 },
 ja: {
  back:'スマートガイド ホーム', title:'タイヤ空気圧の警告灯が点灯しましたか？',
- lead:'寒いと空気圧が下がり、警告灯が点灯することがあります。サービスエリアで空気を入れてください。',
+ lead:'寒いと空気圧が下がり、警告灯が点灯することがあります。車内の空気入れ、またはサービスエリアで空気を入れてください。',
  stop_h:'タイヤがつぶれている・車が揺れる場合は運転しないでください',
  call:'緊急出動 1588-1230（1番）',
  find_h:'📍 サービスエリアを探す', locate:'現在地から近い場所を探す', road:'高速道路を選択', all:'すべての高速道路',
@@ -61,7 +61,7 @@ ja: {
 
  s_wait:'現在地を確認しています…', s_ok:'現在地から近い順です。', s_deny:'位置情報がオフになっています。ブラウザの設定で許可するか、出発地または高速道路を直接選んでください。', s_fail:'現在地を確認できませんでした。もう一度押すか、出発地または高速道路を直接選んでください。', s_far:'現在地が韓国ではないようです。出発地または高速道路を直接選んでください。',
  naver:'NAVERマップ', kakaomap:'カカオマップ', tel:'電話', toward:d=>rom(d)+'（'+d+'）方面', both:'両方向', sa:n=>rom(n)+' サービスエリア（'+n+'）', roadn:(no,n)=>'高速'+no+'号線・'+rom(n.replace(/선$/,''))+'線', roadno:no=>'高速'+no+'号線', me:'現在地',
- how_h:'🔧 空気の入れ方', h1:"「셀프 서비스 코너」（セルフサービスコーナー）の看板を探してください。ガソリンスタンドの横にあることが多いです。丸い機械が空気入れです。形は場所により異なります。", h2:"運転席のドアを開け、ステッカーの空気圧（psi）を確認します。", h3:"−／＋ボタンでその数値に合わせます。", h4:"バルブキャップを外し、ホースをしっかり差し込みます。自動で空気が入り、音が鳴ったら完了です。", h5:"4本とも入れてキャップを閉めます。少し走っても警告灯が消えない場合はご連絡ください。", ask:"見つからない場合は、スタッフにこの画面を見せてください",
+ pump_h:"🧰 車内の空気入れを使う", p_yes:"空気入れを使う", p_no:"白いボトルは使用禁止", p1:"道路を避け、固く平らな場所に停めてパーキングブレーキをかけます。トランクの床下から空気入れだけを取り出してください。オレンジ色のキャップの白いボトル（パンク修理剤）は使わないでください。", p2:"バルブキャップを外し、空気入れのホースをタイヤにつなぎます。ホースが別になっている場合は、先に空気入れに取り付けてください。", p3:"電源コードを車内のソケットに差し、エンジンをかけます。", p4:"スイッチを入れ、運転席ドア横のステッカーの数値（psi）まで入れます。10分以上動かさないでください。", p5:"スイッチを切って目盛りを確認します。空気を入れすぎた場合は、圧力調整ボタンを押して下げます。", p6:"ほかのタイヤも同じ手順で入れ、キャップを閉めます。空気入れはトランクに戻してください。", p_clamp:"電源コードの先が赤と黒のクリップの場合（新型サンタフェなど）は、ご自身で接続せずお電話ください。", p_w:"空気を入れても29psi以下のまま、または抜け続ける場合は、運転せずにお電話ください。", p_src:"現代自動車の公式取扱説明書（グレンジャー・ソナタ・サンタフェ）に基づいています。車種により形が異なる場合があります。", p_warm:"走行直後はタイヤが温かく、4～6psi高く表示されます。空気を入れる前からステッカーの数値より高い場合は、抜かずにそのままにしてください。", p_call:"📞 空気入れがない・動かない場合 1588-1230（1番）", how_h:"🔧 サービスエリアで空気を入れる", h1:"「셀프 서비스 코너」（セルフサービスコーナー）の看板を探してください。ガソリンスタンドの横にあることが多いです。丸い機械が空気入れです。形は場所により異なります。", h2:"運転席のドアを開け、ステッカーの空気圧（psi）を確認します。", h3:"−／＋ボタンでその数値に合わせます。", h4:"バルブキャップを外し、ホースをしっかり差し込みます。自動で空気が入り、音が鳴ったら完了です。", h5:"4本とも入れてキャップを閉めます。少し走っても警告灯が消えない場合はご連絡ください。", ask:"見つからない場合は、スタッフにこの画面を見せてください",
  how_w:'走行直後はタイヤが温まっているため、実際より4〜6psi高く表示されます。数値が高く見えても空気を抜かないでください。機械により操作が多少異なる場合があります。',
  car_h:'🚗 お車の適正空気圧', car_ph:'車種名（例：K5）', none:'一覧にない車種です。運転席ドア横のステッカーをご確認ください。',
  summer:'春・夏・秋', winter:'冬', front:'前', rear:'後', wheel:w=>'ホイール '+w,
@@ -73,7 +73,7 @@ ja: {
 },
 zh: {
  back:'智慧指南首頁', title:'胎壓警示燈亮了嗎？',
- lead:'天冷時胎壓會下降。請到休息站打氣。',
+ lead:'天冷時胎壓會下降。請使用車內的打氣機，或到休息站打氣。',
  stop_h:'輪胎塌陷或車身晃動時，請勿行駛',
  call:'撥打道路救援 1588-1230（按1）',
  find_h:'📍 尋找休息站', locate:'從我的位置尋找最近的休息站', road:'選擇高速公路', all:'所有高速公路',
@@ -85,7 +85,7 @@ zh: {
 
  s_wait:'正在確認您的位置…', s_ok:'依距離由近到遠排列。', s_deny:'定位權限已關閉。請在瀏覽器設定中允許定位，或直接選擇出發地或高速公路。', s_fail:'無法取得您的位置。請再試一次，或直接選擇出發地或高速公路。', s_far:'您目前似乎不在韓國。請直接選擇出發地或高速公路。',
  naver:'NAVER 地圖', kakaomap:'KakaoMap', tel:'電話', toward:d=>'往 '+rom(d)+'（'+d+'）方向', both:'雙向', sa:n=>rom(n)+' 休息站（'+n+'）', roadn:(no,n)=>'高速公路 '+no+' 號・'+rom(n.replace(/선$/,''))+' 線', roadno:no=>'高速公路 '+no+' 號', me:'我的位置',
- how_h:'🔧 如何打氣', h1:"請找「셀프 서비스 코너」（自助服務區）招牌，通常在加油站旁。圓形機器就是打氣機，各休息站的外觀可能不同。", h2:"打開駕駛座車門，查看貼紙上的胎壓（psi）。", h3:"按 − / + 設定該數字。", h4:"轉開氣嘴蓋，將氣管用力壓緊。機器會自動打氣，發出聲音即完成。", h5:"四個輪胎都打好後蓋回氣嘴蓋。行駛一小段路後警示燈仍未熄滅，請與我們聯絡。", ask:"找不到嗎？請出示此畫面給工作人員",
+ pump_h:"🧰 使用車內的打氣機", p_yes:"使用打氣機", p_no:"請勿使用白色瓶子", p1:"請停在遠離道路、堅固平坦的地方，並拉起駐車煞車。從後車廂底板下只取出打氣機。請勿使用橘色蓋子的白色瓶子（補胎劑）。", p2:"轉開氣嘴蓋，將打氣機的氣管接到輪胎。若氣管是分開的，請先接到打氣機上。", p3:"將電源線插入車內插座，並發動引擎。", p4:"打開開關，打到駕駛座車門旁貼紙上的數字（psi）。請勿連續運轉超過 10 分鐘。", p5:"關閉開關後查看壓力。若打入過多空氣，請按洩壓按鈕降低。", p6:"其他輪胎也以相同方式打氣，並蓋回氣嘴蓋，再將打氣機放回後車廂。", p_clamp:"若電源線末端為紅色與黑色夾子（例如新款 Santa Fe），請勿自行連接，並來電聯絡。", p_w:"若打氣後仍在 29 psi 以下或持續漏氣，請勿行駛，並來電聯絡。", p_src:"依據現代汽車官方使用手冊（Grandeur、Sonata、Santa Fe）。不同車款的外觀可能不同。", p_warm:"剛行駛後輪胎較熱，數值會高出 4～6 psi。若打氣前就已高於貼紙上的數字，請勿放氣，維持原狀即可。", p_call:"📞 沒有打氣機或無法使用？1588-1230（按1）", how_h:"🔧 在休息站打氣", h1:"請找「셀프 서비스 코너」（自助服務區）招牌，通常在加油站旁。圓形機器就是打氣機，各休息站的外觀可能不同。", h2:"打開駕駛座車門，查看貼紙上的胎壓（psi）。", h3:"按 − / + 設定該數字。", h4:"轉開氣嘴蓋，將氣管用力壓緊。機器會自動打氣，發出聲音即完成。", h5:"四個輪胎都打好後蓋回氣嘴蓋。行駛一小段路後警示燈仍未熄滅，請與我們聯絡。", ask:"找不到嗎？請出示此畫面給工作人員",
  how_w:'剛行駛完輪胎較熱，顯示的數值會比實際高 4~6 psi。即使數字看起來偏高，也請勿放氣。各機器的操作方式可能略有不同。',
  car_h:'🚗 我的車建議胎壓', car_ph:'輸入車名（例：K5）', none:'此車款不在清單中，請查看駕駛座車門旁的貼紙。',
  summer:'春・夏・秋', winter:'冬季', front:'前', rear:'後', wheel:w=>'輪圈 '+w,
