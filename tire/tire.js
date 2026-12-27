@@ -1,0 +1,263 @@
+const T = {
+ko: {
+ back:'스마트 가이드 홈', title:'타이어 공기압 경고등이 켜졌나요?',
+ lead:'겨울에는 기온이 내려가면 타이어 속 공기가 수축해 경고등이 켜질 수 있습니다. 타이어에 이상이 없다면 가까운 휴게소에서 공기를 보충해 주세요.',
+ stop_h:'🛑 이런 경우에는 운전하지 마세요', stop_l:['타이어가 눈에 띄게 주저앉아 있다','핸들이 한쪽으로 쏠리거나 떨림·소음이 있다','한 바퀴만 유독 낮거나, 숫자가 계속 떨어진다'],
+ stop_p:'펑크일 수 있습니다. 비상등을 켜고 안전한 곳에 세운 뒤, 차 밖 안전한 곳에서 긴급출동을 요청해 주세요.', call:'📞 긴급출동 1588-1230 (1번)',
+ find_h:'📍 가까운 휴게소 찾기', locate:'내 위치에서 가까운 곳 찾기', road:'고속도로 선택', all:'전체 고속도로',
+ dir_warn:'고속도로에서는 반대 방향 휴게소로 건너갈 수 없습니다. 반드시 내가 가는 방향의 휴게소를 선택해 주세요.',
+ find_note:'거리는 직선거리이며 실제 주행 거리는 더 길 수 있습니다. 공기압 점검기가 있는 휴게소만 표시합니다. 기기 고장·점검 여부는 휴게소에 전화로 확인해 주세요. 휴대폰 조작은 정차 후 또는 동승자가 해 주세요.',
+ s_wait:'위치를 확인하고 있습니다…', s_ok:'내 위치에서 가까운 순서입니다.', s_deny:'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용하거나 아래에서 고속도로를 선택해 주세요.', s_fail:'위치를 확인하지 못했습니다. 다시 누르거나 아래에서 고속도로를 선택해 주세요.', s_far:'현재 위치가 한국이 아닌 것으로 보입니다. 아래에서 고속도로를 선택해 주세요.',
+ naver:'네이버지도', kakaomap:'카카오맵', tel:'전화', toward:d=>d+' 방향', both:'양방향', sa:n=>n+'휴게소', roadn:(no,n)=>n+' ('+no+'번)', me:'내 위치',
+ how_h:'🔧 공기 넣는 방법', how_l:['휴게소의 공기압 점검기(공기 주입기) 옆에 주차합니다. 주유소나 주차장 한쪽에 있는 경우가 많습니다.','운전석 문을 열고 문 옆 기둥의 스티커에서 적정 공기압(psi)을 확인합니다.','타이어의 공기 주입구 뚜껑을 돌려서 뺍니다.','기계의 + / − 버튼으로 목표 공기압을 맞춥니다.','호스 끝을 주입구에 바람 새는 소리가 나지 않게 꾹 끼웁니다. 자동으로 들어가고, 다 되면 알림음이 납니다.','네 바퀴 모두 같은 방법으로 넣고 뚜껑을 닫습니다.','출발 후 잠시 주행하면 경고등이 꺼집니다. 꺼지지 않거나 다시 켜지면 연락해 주세요.'],
+ how_w:'주행 직후에는 타이어가 따뜻해 실제보다 4~6psi 높게 표시됩니다. 숫자가 높아 보여도 공기를 빼지 마세요. 기계마다 사용법이 조금 다를 수 있습니다.',
+ car_h:'🚗 내 차 적정 공기압', car_ph:'차량 이름 입력 (예: K5)', none:'목록에 없는 차량입니다. 운전석 문 옆 스티커를 확인해 주세요.',
+ summer:'봄·여름·가을', winter:'겨울', front:'앞', rear:'뒤', wheel:w=>'휠 '+w,
+ car_note:'타이어가 식은 상태 기준입니다. 겨울에는 추천값보다 최대 3psi까지 더 넣을 수 있습니다. 스티커 숫자가 다르면 스티커를 따라 주세요. 타이어 옆면에 적힌 최대 공기압은 넘기지 마세요.',
+ sticker:'운전석 문을 열면 문 옆 기둥에 적정 공기압 스티커가 있습니다. 스티커 숫자에 맞춰 주세요. 겨울에는 그 숫자보다 최대 3psi까지 더 넣을 수 있습니다.',
+ help_h:'💬 도움이 필요하신가요?', help_p:'경고등이 꺼지지 않거나 사용이 어려우면 차량 번호와 계기판 사진을 보내 주세요.', kakao:'카카오톡',
+ wa:'안녕하세요. 스마트 가이드 보고 연락드립니다. 타이어 공기압 경고등이 켜졌습니다.',
+ src:'출처: 한국도로공사 휴게소 차량정비 시설 현황(2026.7.31), 전국휴게소정보표준데이터(2026.9.17), 현대·기아 취급설명서'
+},
+en: {
+ back:'Smart Guide home', title:'Is the tire pressure warning light on?',
+ lead:'In cold weather the air inside tires shrinks, and the warning light may come on. If the tires look normal, add air at a nearby highway rest area.',
+ stop_h:'🛑 Do not drive if:', stop_l:['A tire looks clearly flat or sagging','The car pulls to one side, shakes or makes unusual noise','One tire is much lower than the others, or keeps dropping'],
+ stop_p:'It may be a puncture. Turn on the hazard lights, stop in a safe place, wait outside the car away from traffic, and call roadside assistance.', call:'📞 Roadside assistance 1588-1230 (press 1)',
+ find_h:'📍 Find a nearby rest area', locate:'Find the nearest from my location', road:'Choose your expressway', all:'All expressways',
+ dir_warn:'You cannot cross to a rest area on the opposite side of an expressway. Choose one in the direction you are driving.',
+ find_note:'Distances are straight-line; the actual drive may be longer. Only rest areas with a tire inflator are shown. Call the rest area to check that the machine is working. Use your phone only when parked, or ask a passenger.',
+ s_wait:'Checking your location…', s_ok:'Sorted by distance from you.', s_deny:'Location access is off. Allow it in your browser settings, or choose your expressway below.', s_fail:'We could not get your location. Try again, or choose your expressway below.', s_far:'You do not seem to be in Korea right now. Choose an expressway below.',
+ naver:'Naver Map', kakaomap:'KakaoMap', tel:'Call', toward:d=>'Toward '+rom(d)+' ('+d+')', both:'Both directions', sa:n=>rom(n)+' Rest Area ('+n+')', roadn:(no,n)=>'Route '+no+' · '+rom(n.replace(/선$/,''))+' Line', me:'You',
+ how_h:'🔧 How to add air', how_l:['Park next to the tire inflator (공기압 점검기). It is often near the gas station or at one side of the parking lot.','Open the driver’s door and find the recommended pressure (psi) on the sticker on the door pillar.','Unscrew the valve cap on the tire.','Set the target pressure with the + / − buttons.','Push the hose firmly onto the valve until the hissing stops. It fills automatically and beeps when done.','Repeat for all four tires and put the caps back on.','The light turns off after a short drive. If it stays on or comes back, contact us.'],
+ how_w:'Right after driving, tires are warm and read 4–6 psi higher than they really are. Do not let air out even if the number looks high. Machines may differ slightly.',
+ car_h:'🚗 Recommended pressure for my car', car_ph:'Car name (e.g. K5)', none:'This car is not on our list. Check the sticker next to the driver’s door.',
+ summer:'Spring–Autumn', winter:'Winter', front:'Front', rear:'Rear', wheel:w=>w+' wheels',
+ car_note:'For cold tires. In winter you may add up to 3 psi above the recommended value. If the sticker shows a different number, follow the sticker. Never exceed the maximum pressure printed on the tire sidewall.',
+ sticker:'Open the driver’s door: the recommended pressure is on the sticker on the door pillar. Fill to that number. In winter you may add up to 3 psi more.',
+ help_h:'💬 Need help?', help_p:'If the light stays on or you are not sure what to do, send us your plate number and a photo of the dashboard.', kakao:'KakaoTalk',
+ wa:'Hello, I am contacting you from the Smart Guide. My tire pressure warning light is on.',
+ src:'Sources: Korea Expressway Corporation rest area facilities (31 Jul 2026), national rest area standard data (17 Sep 2026), Hyundai and Kia owner’s manuals'
+},
+ja: {
+ back:'スマートガイド ホーム', title:'タイヤ空気圧の警告灯が点灯しましたか？',
+ lead:'冬は気温が下がるとタイヤ内の空気が収縮し、警告灯が点灯することがあります。タイヤに異常がなければ、近くのサービスエリアで空気を補充してください。',
+ stop_h:'🛑 次の場合は運転しないでください', stop_l:['タイヤが目に見えてつぶれている','ハンドルが片側に取られる、振動や異音がある','1本だけ極端に低い、または数値が下がり続ける'],
+ stop_p:'パンクの可能性があります。ハザードランプをつけて安全な場所に停車し、車外の安全な場所で緊急出動を依頼してください。', call:'📞 緊急出動 1588-1230（1番）',
+ find_h:'📍 近くのサービスエリアを探す', locate:'現在地から近い場所を探す', road:'高速道路を選択', all:'すべての高速道路',
+ dir_warn:'高速道路では反対方向のサービスエリアへ渡ることはできません。必ず進行方向のサービスエリアを選んでください。',
+ find_note:'距離は直線距離です。実際の走行距離はこれより長い場合があります。空気入れがあるサービスエリアのみ表示しています。機械の故障や点検については、電話でご確認ください。携帯電話の操作は停車後、または同乗者が行ってください。',
+ s_wait:'現在地を確認しています…', s_ok:'現在地から近い順です。', s_deny:'位置情報がオフになっています。ブラウザの設定で許可するか、下から高速道路を選んでください。', s_fail:'現在地を確認できませんでした。もう一度押すか、下から高速道路を選んでください。', s_far:'現在地が韓国ではないようです。下から高速道路を選んでください。',
+ naver:'NAVERマップ', kakaomap:'カカオマップ', tel:'電話', toward:d=>rom(d)+'（'+d+'）方面', both:'両方向', sa:n=>rom(n)+' サービスエリア（'+n+'）', roadn:(no,n)=>'高速'+no+'号線・'+rom(n.replace(/선$/,''))+'線', me:'現在地',
+ how_h:'🔧 空気の入れ方', how_l:['空気入れ（공기압 점검기）の横に駐車します。ガソリンスタンド付近や駐車場の端にあることが多いです。','運転席のドアを開け、ドア横の柱のステッカーで適正空気圧（psi）を確認します。','タイヤのバルブキャップを回して外します。','＋／−ボタンで目標の空気圧に合わせます。','空気が漏れる音がしなくなるまで、ホースの先をバルブにしっかり差し込みます。自動で入り、終わると音が鳴ります。','4本とも同じ手順で入れ、キャップを閉めます。','少し走行すると警告灯が消えます。消えない場合や再び点灯した場合はご連絡ください。'],
+ how_w:'走行直後はタイヤが温まっているため、実際より4〜6psi高く表示されます。数値が高く見えても空気を抜かないでください。機械により操作が多少異なる場合があります。',
+ car_h:'🚗 お車の適正空気圧', car_ph:'車種名（例：K5）', none:'一覧にない車種です。運転席ドア横のステッカーをご確認ください。',
+ summer:'春・夏・秋', winter:'冬', front:'前', rear:'後', wheel:w=>'ホイール '+w,
+ car_note:'タイヤが冷えた状態の基準です。冬は推奨値より最大3psiまで多く入れられます。ステッカーの数値と異なる場合は、ステッカーに従ってください。タイヤ側面に記載の最大空気圧は超えないでください。',
+ sticker:'運転席のドアを開けると、ドア横の柱に適正空気圧のステッカーがあります。その数値に合わせてください。冬は最大3psiまで多く入れられます。',
+ help_h:'💬 お困りですか？', help_p:'警告灯が消えない場合や操作が難しい場合は、車両番号とメーターの写真をお送りください。', kakao:'カカオトーク',
+ wa:'こんにちは。スマートガイドを見て連絡しました。タイヤ空気圧の警告灯が点灯しています。',
+ src:'出典：韓国道路公社 サービスエリア車両整備施設現況（2026.7.31）、全国サービスエリア標準データ（2026.9.17）、現代・起亜 取扱説明書'
+},
+zh: {
+ back:'智慧指南首頁', title:'胎壓警示燈亮了嗎？',
+ lead:'冬天氣溫下降時，輪胎內的空氣會收縮，警示燈可能因此亮起。若輪胎沒有異常，請到附近的高速公路休息站補充空氣。',
+ stop_h:'🛑 有以下情況請勿行駛', stop_l:['輪胎明顯塌陷','方向盤偏向一側，或有震動、異音','只有一個輪胎特別低，或數值持續下降'],
+ stop_p:'可能是爆胎或漏氣。請打開雙黃燈，停在安全的地方，並在車外的安全處等候，撥打道路救援電話。', call:'📞 道路救援 1588-1230（按1）',
+ find_h:'📍 尋找附近的休息站', locate:'從我的位置尋找最近的休息站', road:'選擇高速公路', all:'所有高速公路',
+ dir_warn:'在高速公路上無法前往對向的休息站，請務必選擇行駛方向的休息站。',
+ find_note:'距離為直線距離，實際行駛距離可能更長。僅顯示設有打氣機的休息站。機器是否正常，請致電休息站確認。請在停車後或由同行者操作手機。',
+ s_wait:'正在確認您的位置…', s_ok:'依距離由近到遠排列。', s_deny:'定位權限已關閉。請在瀏覽器設定中允許定位，或在下方選擇高速公路。', s_fail:'無法取得您的位置。請再試一次，或在下方選擇高速公路。', s_far:'您目前似乎不在韓國。請在下方選擇高速公路。',
+ naver:'NAVER 地圖', kakaomap:'KakaoMap', tel:'電話', toward:d=>'往 '+rom(d)+'（'+d+'）方向', both:'雙向', sa:n=>rom(n)+' 休息站（'+n+'）', roadn:(no,n)=>'高速公路 '+no+' 號・'+rom(n.replace(/선$/,''))+' 線', me:'我的位置',
+ how_h:'🔧 如何打氣', how_l:['將車停在打氣機（공기압 점검기）旁，通常在加油站附近或停車場一側。','打開駕駛座車門，從門旁柱子上的貼紙確認建議胎壓（psi）。','轉開輪胎的氣嘴蓋。','用 + / − 按鈕設定目標胎壓。','將氣管前端用力壓在氣嘴上，直到沒有漏氣聲。機器會自動打氣，完成後會發出提示音。','四個輪胎都以相同方式打氣，並蓋回氣嘴蓋。','行駛一小段路後警示燈會熄滅。若未熄滅或再次亮起，請與我們聯絡。'],
+ how_w:'剛行駛完輪胎較熱，顯示的數值會比實際高 4~6 psi。即使數字看起來偏高，也請勿放氣。各機器的操作方式可能略有不同。',
+ car_h:'🚗 我的車建議胎壓', car_ph:'輸入車名（例：K5）', none:'此車款不在清單中，請查看駕駛座車門旁的貼紙。',
+ summer:'春・夏・秋', winter:'冬季', front:'前', rear:'後', wheel:w=>'輪圈 '+w,
+ car_note:'以輪胎冷卻狀態為準。冬季可比建議值最多多打 3 psi。若與貼紙數字不同，請以貼紙為準。請勿超過輪胎側面標示的最大胎壓。',
+ sticker:'打開駕駛座車門，門旁柱子上有建議胎壓貼紙，請依該數字打氣。冬季最多可再多打 3 psi。',
+ help_h:'💬 需要協助嗎？', help_p:'若警示燈未熄滅或不知如何操作，請將車牌號碼與儀表板照片傳給我們。', kakao:'KakaoTalk',
+ wa:'您好，我是看到智慧指南後與您聯絡的。胎壓警示燈亮了。',
+ src:'資料來源：韓國道路公社休息站車輛維修設施現況（2026.7.31）、全國休息站標準資料（2026.9.17）、現代・起亞使用手冊'
+}};
+
+/* 휴게소 이름 로마자 표기 (국어의 로마자 표기법의 주요 규칙) */
+function rom(s) {
+  const L = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const V = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const F = ['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const LINK = {1:'g',2:'kk',4:'n',7:'d',8:'r',16:'m',17:'b',19:'s',20:'ss',21:'ng',22:'j',23:'ch',24:'k',25:'t',26:'p',27:''};
+  const c = [...s].map(ch => { const n = ch.charCodeAt(0) - 0xAC00; return n >= 0 && n < 11172 ? [Math.floor(n / 588), Math.floor(n % 588 / 28), n % 28] : ch; });
+  let out = '', carry = null;
+  for (let i = 0; i < c.length; i++) {
+    const x = c[i];
+    if (typeof x === 'string') { out += x; carry = null; continue; }
+    out += (carry !== null ? carry : L[x[0]]) + V[x[1]];
+    carry = null;
+    const nx = c[i + 1];
+    if (!Array.isArray(nx)) { out += F[x[2]]; continue; }
+    const f = F[x[2]], l = nx[0];
+    if (!x[2]) continue;
+    if (l === 11 && LINK[x[2]] !== undefined) { if (x[2] === 21) { out += 'ng'; carry = ''; } else carry = LINK[x[2]]; continue; }
+    if (l === 5) { // 뒤가 ㄹ
+      if (f === 'n' || f === 'l') { out += 'l'; carry = 'l'; }
+      else { out += { k:'ng', t:'n', p:'m' }[f] || f; carry = 'n'; }
+      continue;
+    }
+    if (l === 2 || l === 6) { // 뒤가 ㄴ, ㅁ
+      if (f === 'l' && l === 2) { out += 'l'; carry = 'l'; }
+      else out += { k:'ng', t:'n', p:'m' }[f] || f;
+      continue;
+    }
+    out += f;
+  }
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
+
+const $ = id => document.getElementById(id);
+let lang = 'ko', me = null, picked = null, map = null, layer = null, statusKey = '';
+const track = (n, p) => { try { gtag('event', n, Object.assign({ lang: lang }, p || {})); } catch (e) {} };
+const label = s => T[lang].sa(s[0]);
+const dirLabel = s => s[1] ? T[lang].toward(s[1]) : T[lang].both;
+
+function km(a, b) {
+  const r = Math.PI / 180, d1 = (b[0] - a[0]) * r, d2 = (b[1] - a[1]) * r;
+  const h = Math.sin(d1 / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(d2 / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+
+function openNaver(s) {
+  const name = s[0] + '휴게소' + (s[1] ? '(' + s[1] + '방향)' : '');
+  const q = 'dlat=' + s[4] + '&dlng=' + s[5] + '&dname=' + encodeURIComponent(name) + '&appname=' + encodeURIComponent('https://lotte-icn.site');
+  const web = 'https://map.naver.com/p/search/' + encodeURIComponent(s[0] + '휴게소 ' + (s[1] ? s[1] + '방향' : ''));
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) {
+    location.href = 'intent://navigation?' + q + '#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    const t = setTimeout(() => { if (!document.hidden) location.href = web; }, 2000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(t); }, { once: true });
+    location.href = 'nmap://navigation?' + q;
+  } else window.open(web, '_blank');
+}
+const kakaoUrl = s => 'https://map.kakao.com/link/to/' + encodeURIComponent((s[0] + '휴게소' + (s[1] ? '(' + s[1] + '방향)' : '')).replace(/,/g, ' ')) + ',' + s[4] + ',' + s[5];
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+function stationCard(s, dist, no) {
+  const t = T[lang], d = el('div', 'st'), top = el('div', 'st-top');
+  top.append(el('div', 'st-name', (no ? no + '. ' : '') + label(s)));
+  if (dist !== null) top.append(el('div', 'st-dist', (dist < 10 ? dist.toFixed(1) : Math.round(dist)) + ' km'));
+  const row = el('div', 'row');
+  const n = el('button', 'btn naver', t.naver); n.onclick = () => { track('tire_nav', { method: 'naver', station: s[0] + s[1] }); openNaver(s); };
+  const k = el('a', 'btn kakao', t.kakaomap); k.href = kakaoUrl(s); k.target = '_blank'; k.onclick = () => track('tire_nav', { method: 'kakao', station: s[0] + s[1] });
+  row.append(n, k);
+  if (s[6]) { const c = el('a', 'btn', t.tel); c.href = 'tel:' + s[6]; c.style.cssText = 'background:#f3f4f6;color:#222;flex:0 0 72px'; row.append(c); }
+  d.append(top, el('div', 'st-dir', '➜ ' + dirLabel(s)), el('div', 'st-road', t.roadn(s[2], s[3])), row);
+  return d;
+}
+
+function render() {
+  const road = $('road').value;
+  let rows = STATIONS.filter(s => !road || s[3] === road).map(s => ({ s: s, d: me ? km(me, [s[4], s[5]]) : null }));
+  if (me) rows.sort((a, b) => a.d - b.d);
+  let top = me ? rows.slice(0, 6) : (road ? rows : []);
+  if (picked) { const p = rows.find(r => r.s === picked); if (p) top = [p].concat(top.filter(r => r !== p)); }
+  $('list').replaceChildren(...top.map((r, i) => stationCard(r.s, r.d, me ? i + 1 : 0)));
+  if (!map) return;
+  layer.clearLayers();
+  rows.forEach(r => {
+    const i = me ? top.indexOf(r) : -1, at = [r.s[4], r.s[5]];
+    const m = i > -1 ? L.marker(at, { icon: L.divIcon({ className: '', html: '<div class="num">' + (i + 1) + '</div>', iconSize: [26, 26] }), zIndexOffset: 500 - i })
+                     : L.circleMarker(at, { radius: 7, color: '#fff', weight: 2, fillColor: '#ed1c24', fillOpacity: .85 });
+    m.bindTooltip(label(r.s) + ' · ' + dirLabel(r.s));
+    m.on('click', () => { picked = r.s; render(); $('list').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    m.addTo(layer);
+  });
+  if (me) L.circleMarker(me, { radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).bindTooltip(T[lang].me, { permanent: true, direction: 'top', offset: [0, -8] }).addTo(layer);
+  return rows;
+}
+function fit() {
+  if (!map) return;
+  const road = $('road').value;
+  let pts = STATIONS.filter(s => !road || s[3] === road).map(s => [s[4], s[5]]);
+  if (me) pts = pts.sort((a, b) => km(me, a) - km(me, b)).slice(0, 6).concat([me]);
+  if (pts.length) map.fitBounds(pts, { padding: [28, 28], maxZoom: 13 });
+}
+
+function setStatus(k) { statusKey = k; $('status').textContent = k ? T[lang][k] : ''; $('status').className = 'status' + (/deny|fail|far/.test(k) ? ' err' : ''); }
+$('locate').onclick = () => {
+  if (!navigator.geolocation) return setStatus('s_fail');
+  setStatus('s_wait');
+  navigator.geolocation.getCurrentPosition(p => {
+    const at = [p.coords.latitude, p.coords.longitude];
+    if (at[0] < 32.9 || at[0] > 39 || at[1] < 124.5 || at[1] > 132) { track('tire_find', { action: 'outside' }); return setStatus('s_far'); }
+    me = at; picked = null; $('road').value = ''; setStatus('s_ok'); render(); fit(); track('tire_find', { action: 'located' });
+  }, e => { setStatus(e.code === 1 ? 's_deny' : 's_fail'); track('tire_find', { action: e.code === 1 ? 'denied' : 'failed' }); },
+  { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+};
+$('road').onchange = () => { picked = null; render(); fit(); };
+
+/* 내 차 적정 공기압 */
+let car = null;
+const norm = s => s.toLowerCase().replace(/[\s\-()]/g, '');
+const carName = c => lang === 'ko' ? c.ko : c.en;
+function renderCars() {
+  const q = norm($('car').value), hit = CARS.filter(c => !q || norm(c.ko).includes(q) || norm(c.en).includes(q));
+  $('chips').replaceChildren(...hit.map(c => {
+    const b = el('button', 'chip' + (c === car ? ' on' : ''), carName(c));
+    b.onclick = () => { car = c; renderCars(); track('tire_car', { car: c.ko, has_spec: c.spec ? 'y' : 'n' }); };
+    return b;
+  }));
+  const box = $('car-result'), t = T[lang];
+  box.replaceChildren();
+  if (!hit.length) return box.append(el('p', 'warn', t.none));
+  if (!car || !hit.includes(car)) return;
+  box.append(el('strong', '', carName(car)));
+  if (!car.spec) return box.append(el('p', 'warn', t.sticker));
+  const mon = new Date(Date.now() + 324e5).getUTCMonth() + 1, isW = mon >= 11 || mon <= 3;
+  car.spec.forEach(([w, f, r]) => {
+    const v = (a) => f === r ? a(f) : t.front + ' ' + a(f) + ' / ' + t.rear + ' ' + a(r);
+    const cell = (cls, name, val) => { const d = el('div', cls); d.append(el('small', '', name), el('b', '', val), el('small', '', 'psi')); return d; };
+    const p = el('div', 'psi');
+    p.append(cell(isW ? '' : 'now', t.summer, v(a => String(a))), cell('w' + (isW ? ' now' : ''), t.winter, v(a => a + '~' + (a + 3))));
+    box.append(el('p', 'wheel', t.wheel(w)), p);
+  });
+  box.append(el('p', 'note', t.car_note));
+}
+$('car').oninput = () => {
+  const q = norm($('car').value), exact = CARS.find(c => norm(c.ko) === q), hit = CARS.filter(c => q && (norm(c.ko).includes(q) || norm(c.en).includes(q)));
+  if (exact) car = exact; else if (hit.length === 1) car = hit[0];
+  renderCars();
+};
+
+function setLang(l) {
+  lang = l; const t = T[l];
+  document.documentElement.lang = l; document.body.className = 'lang-' + l; $('lang').value = l;
+  document.title = t.title + ' | LOTTE rent-a-car';
+  document.querySelectorAll('[data-t]').forEach(e => {
+    const v = t[e.dataset.t];
+    if (Array.isArray(v)) e.replaceChildren(...v.map(x => el('li', '', x))); else e.textContent = v;
+  });
+  $('car').placeholder = t.car_ph; $('car').setAttribute('aria-label', t.car_ph);
+  $('wa').href = 'https://wa.me/821067557918?text=' + encodeURIComponent(t.wa);
+  const cur = $('road').value, seen = {}; STATIONS.forEach(s => { seen[s[3]] = s[2]; });
+  $('road').replaceChildren(new Option(t.all, ''), ...Object.entries(seen).sort((a, b) => a[1] - b[1]).map(([n, no]) => new Option(t.roadn(no, n), n)));
+  $('road').value = cur;
+  setStatus(statusKey); render(); renderCars();
+  try { localStorage.setItem('guideLang', l); } catch (e) {}
+}
+$('lang').onchange = e => { setLang(e.target.value); track('language_change', { language: e.target.value }); };
+document.addEventListener('click', e => { const a = e.target.closest('[data-m]'); if (a) track('contact_click', { method: a.dataset.m, screen: 'tire', link_url: a.href }); });
+
+try {
+  map = L.map('map', { scrollWheelZoom: false }).setView([36.3, 127.8], 7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  map.attributionControl.setPrefix('Leaflet');
+  layer = L.layerGroup().addTo(map);
+} catch (e) { map = null; $('map').style.display = 'none'; }
+
+const u = new URLSearchParams(location.search).get('lang');
+let start = 'ko';
+try { start = localStorage.getItem('guideLang') || 'ko'; } catch (e) {}
+if (T[u]) { start = u; const q = new URLSearchParams(location.search); q.delete('lang'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+setLang(T[start] ? start : 'ko');
+fit();

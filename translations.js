@@ -185,6 +185,8 @@ const guideTranslations = {
   "ret_chk_hipass": { en: "<strong>Hi-Pass card</strong> — If you bought one, take it out of the reader and keep it.", zh: "<strong>Hi-Pass 卡</strong> — 購買的卡請從車上讀卡機取出並帶走。", ja: "<strong>ハイパスカード</strong> — ご購入のカードは端末から抜いてお持ち帰りください。" },
   "ret_chk_belong": { en: "<strong>Belongings</strong> — Passport, wallet, phone & charger, luggage in the trunk?", zh: "<strong>個人物品</strong> — 護照、錢包、手機與充電器、後車廂行李都帶齊了嗎？", ja: "<strong>お忘れ物</strong> — パスポート、財布、携帯電話・充電器、トランクの荷物はお持ちですか？" },
   "ret_chk_done": { en: "All checked! Please follow the guide below to return the car.", zh: "確認完畢！請依照下方說明還車。", ja: "確認完了！下記の案内に従ってご返却ください。" },
+  "menu_tire_title": { en: "Tire Pressure Warning Light", zh: "胎壓警示燈", ja: "タイヤ空気圧の警告灯" },
+  "menu_tire_desc": { en: "Find a nearby rest area, how to add air", zh: "尋找附近休息站、打氣方法", ja: "近くのサービスエリア検索、空気の入れ方" },
   "ret_gas_q": { en: "⛽ Have you refueled?", zh: "⛽ 還車前是否已加油？", ja: "⛽ 返却前に給油しましたか？" },
   "ret_gas_t1": { en: "Check the nearest gas station from T1", zh: "確認 T1 附近最近的加油站", ja: "T1 近くのガソリンスタンドを確認する" },
   "ret_t1_step1": { en: "Search for <strong>Incheon Airport T1 Short-term Parking</strong> on your navigation app", zh: "導航搜尋 <strong>仁川機場 T1 短期停車場</strong>", ja: "ナビで <strong>仁川空港 T1 短期駐車場</strong> を検索" },

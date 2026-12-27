@@ -413,6 +413,16 @@
             <i class="fas fa-chevron-right menu-arrow"></i>
           </div>
         </li>
+        <li onclick="trackEvent('menu_view', { menu: 'tire' }); location.href='/tire/'">
+          <div class="menu-item">
+            <div class="menu-icon"><i class="fas fa-gauge-high"></i></div>
+            <div class="menu-text">
+              <strong data-i18n="menu_tire_title">타이어 공기압 경고등</strong>
+              <span data-i18n="menu_tire_desc">가까운 휴게소 찾기, 공기 넣는 방법</span>
+            </div>
+            <i class="fas fa-chevron-right menu-arrow"></i>
+          </div>
+        </li>
         <li onclick="navigate('package')" data-lang-only="en,ja,zh" style="display: none;">
           <div class="menu-item">
             <div class="menu-icon"><i class="fas fa-gift"></i></div>
@@ -1344,6 +1354,15 @@
           <div style="background: #f3f4f6; color: #4b5563; padding: 10px 14px; border-radius: 12px; font-weight: 800; font-size: 13px;">CALL</div>
         </a>
       </div>
+
+      <a href="/tire/" class="menu-item" style="background: #fff; padding: 18px 20px; margin-bottom: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
+        <div class="menu-icon"><i class="fas fa-gauge-high"></i></div>
+        <div class="menu-text">
+          <strong data-i18n="menu_tire_title">타이어 공기압 경고등</strong>
+          <span data-i18n="menu_tire_desc">가까운 휴게소 찾기, 공기 넣는 방법</span>
+        </div>
+        <i class="fas fa-chevron-right menu-arrow"></i>
+      </a>
 
       <div style="background: #fef2f2; padding: 24px; border: 1px dashed #fca5a5; border-radius: 20px; display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 32px; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.05);">
         <div style="display: flex; flex-direction: column; align-items: center;">
