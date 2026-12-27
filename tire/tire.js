@@ -13,7 +13,7 @@ ko: {
 
  s_wait:'위치를 확인하고 있습니다…', s_ok:'내 위치에서 가까운 순서입니다.', s_deny:'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용하거나 출발지나 고속도로를 직접 선택해 주세요.', s_fail:'위치를 확인하지 못했습니다. 다시 누르거나 출발지나 고속도로를 직접 선택해 주세요.', s_far:'현재 위치가 한국이 아닌 것으로 보입니다. 출발지나 고속도로를 직접 선택해 주세요.',
  naver:'네이버지도', kakaomap:'카카오맵', tel:'전화', toward:d=>d+' 방향', both:'양방향', sa:n=>n+'휴게소', roadn:(no,n)=>n+' ('+no+'번)', roadno:no=>no+'번', me:'내 위치',
- how_h:'🔧 공기 넣는 방법', how_l:['휴게소의 공기압 점검기(공기 주입기) 옆에 주차합니다. 주유소나 주차장 한쪽에 있는 경우가 많습니다.','운전석 문을 열고 문 옆 기둥의 스티커에서 적정 공기압(psi)을 확인합니다.','타이어의 공기 주입구 뚜껑을 돌려서 뺍니다.','기계의 + / − 버튼으로 목표 공기압을 맞춥니다.','호스 끝을 주입구에 바람 새는 소리가 나지 않게 꾹 끼웁니다. 자동으로 들어가고, 다 되면 알림음이 납니다.','네 바퀴 모두 같은 방법으로 넣고 뚜껑을 닫습니다.','출발 후 잠시 주행하면 경고등이 꺼집니다. 꺼지지 않거나 다시 켜지면 연락해 주세요.'],
+ how_h:'🔧 공기 넣는 방법', h1:"'셀프 서비스 코너' 간판을 찾으세요. 주유소 옆에 있는 경우가 많습니다. 둥근 기계가 공기 주입기이며, 모양은 휴게소마다 다를 수 있습니다.", h2:"운전석 문을 열고 스티커에서 공기압(psi)을 확인하세요.", h3:"− / + 버튼으로 그 숫자를 맞추세요.", h4:"타이어 뚜껑을 돌려 빼고 호스를 꾹 끼우세요. 공기가 자동으로 들어가고, 소리가 나면 끝입니다.", h5:"네 바퀴 모두 넣고 뚜껑을 닫으세요. 잠시 달려도 경고등이 안 꺼지면 연락해 주세요.", ask:"",
  how_w:'주행 직후에는 타이어가 따뜻해 실제보다 4~6psi 높게 표시됩니다. 숫자가 높아 보여도 공기를 빼지 마세요. 기계마다 사용법이 조금 다를 수 있습니다.',
  car_h:'🚗 내 차 공기압', car_ph:'차량 이름 입력 (예: K5)', none:'목록에 없는 차량입니다. 운전석 문 옆 스티커를 확인해 주세요.',
  summer:'봄·여름·가을', winter:'겨울', front:'앞', rear:'뒤', wheel:w=>'휠 '+w,
@@ -37,7 +37,7 @@ en: {
 
  s_wait:'Checking your location…', s_ok:'Sorted by distance from you.', s_deny:'Location access is off. Allow it in your browser settings, or choose a starting city or expressway instead.', s_fail:'We could not get your location. Try again, or choose a starting city or expressway instead.', s_far:'You do not seem to be in Korea right now. Choose a starting city or expressway instead.',
  naver:'Naver Map', kakaomap:'KakaoMap', tel:'Call', toward:d=>'Toward '+rom(d)+' ('+d+')', both:'Both directions', sa:n=>rom(n)+' Rest Area ('+n+')', roadn:(no,n)=>'Route '+no+' · '+rom(n.replace(/선$/,''))+' Line', roadno:no=>'Route '+no, me:'You',
- how_h:'🔧 How to add air', how_l:['Park next to the tire inflator (공기압 점검기). It is often near the gas station or at one side of the parking lot.','Open the driver’s door and find the recommended pressure (psi) on the sticker on the door pillar.','Unscrew the valve cap on the tire.','Set the target pressure with the + / − buttons.','Push the hose firmly onto the valve until the hissing stops. It fills automatically and beeps when done.','Repeat for all four tires and put the caps back on.','The light turns off after a short drive. If it stays on or comes back, contact us.'],
+ how_h:'🔧 How to add air', h1:"Look for this sign: 셀프 서비스 코너 (Self-Service Corner). It is often next to the gas station. The round machine is the tire inflator. It may look different at each rest area.", h2:"Open the driver’s door and find the psi number on the sticker.", h3:"Press − / + to set that number.", h4:"Unscrew the valve cap and push the hose on firmly. It fills automatically and beeps when done.", h5:"Do all 4 tires and put the caps back. If the light stays on after a short drive, contact us.", ask:"Can’t find it? Show this to the staff",
  how_w:'Right after driving, tires are warm and read 4–6 psi higher than they really are. Do not let air out even if the number looks high. Machines may differ slightly.',
  car_h:'🚗 Pressure for my car', car_ph:'Car name (e.g. K5)', none:'This car is not on our list. Check the sticker next to the driver’s door.',
  summer:'Spring–Autumn', winter:'Winter', front:'Front', rear:'Rear', wheel:w=>w+' wheels',
@@ -61,7 +61,7 @@ ja: {
 
  s_wait:'現在地を確認しています…', s_ok:'現在地から近い順です。', s_deny:'位置情報がオフになっています。ブラウザの設定で許可するか、出発地または高速道路を直接選んでください。', s_fail:'現在地を確認できませんでした。もう一度押すか、出発地または高速道路を直接選んでください。', s_far:'現在地が韓国ではないようです。出発地または高速道路を直接選んでください。',
  naver:'NAVERマップ', kakaomap:'カカオマップ', tel:'電話', toward:d=>rom(d)+'（'+d+'）方面', both:'両方向', sa:n=>rom(n)+' サービスエリア（'+n+'）', roadn:(no,n)=>'高速'+no+'号線・'+rom(n.replace(/선$/,''))+'線', roadno:no=>'高速'+no+'号線', me:'現在地',
- how_h:'🔧 空気の入れ方', how_l:['空気入れ（공기압 점검기）の横に駐車します。ガソリンスタンド付近や駐車場の端にあることが多いです。','運転席のドアを開け、ドア横の柱のステッカーで適正空気圧（psi）を確認します。','タイヤのバルブキャップを回して外します。','＋／−ボタンで目標の空気圧に合わせます。','空気が漏れる音がしなくなるまで、ホースの先をバルブにしっかり差し込みます。自動で入り、終わると音が鳴ります。','4本とも同じ手順で入れ、キャップを閉めます。','少し走行すると警告灯が消えます。消えない場合や再び点灯した場合はご連絡ください。'],
+ how_h:'🔧 空気の入れ方', h1:"「셀프 서비스 코너」（セルフサービスコーナー）の看板を探してください。ガソリンスタンドの横にあることが多いです。丸い機械が空気入れです。形は場所により異なります。", h2:"運転席のドアを開け、ステッカーの空気圧（psi）を確認します。", h3:"−／＋ボタンでその数値に合わせます。", h4:"バルブキャップを外し、ホースをしっかり差し込みます。自動で空気が入り、音が鳴ったら完了です。", h5:"4本とも入れてキャップを閉めます。少し走っても警告灯が消えない場合はご連絡ください。", ask:"見つからない場合は、スタッフにこの画面を見せてください",
  how_w:'走行直後はタイヤが温まっているため、実際より4〜6psi高く表示されます。数値が高く見えても空気を抜かないでください。機械により操作が多少異なる場合があります。',
  car_h:'🚗 お車の適正空気圧', car_ph:'車種名（例：K5）', none:'一覧にない車種です。運転席ドア横のステッカーをご確認ください。',
  summer:'春・夏・秋', winter:'冬', front:'前', rear:'後', wheel:w=>'ホイール '+w,
@@ -85,7 +85,7 @@ zh: {
 
  s_wait:'正在確認您的位置…', s_ok:'依距離由近到遠排列。', s_deny:'定位權限已關閉。請在瀏覽器設定中允許定位，或直接選擇出發地或高速公路。', s_fail:'無法取得您的位置。請再試一次，或直接選擇出發地或高速公路。', s_far:'您目前似乎不在韓國。請直接選擇出發地或高速公路。',
  naver:'NAVER 地圖', kakaomap:'KakaoMap', tel:'電話', toward:d=>'往 '+rom(d)+'（'+d+'）方向', both:'雙向', sa:n=>rom(n)+' 休息站（'+n+'）', roadn:(no,n)=>'高速公路 '+no+' 號・'+rom(n.replace(/선$/,''))+' 線', roadno:no=>'高速公路 '+no+' 號', me:'我的位置',
- how_h:'🔧 如何打氣', how_l:['將車停在打氣機（공기압 점검기）旁，通常在加油站附近或停車場一側。','打開駕駛座車門，從門旁柱子上的貼紙確認建議胎壓（psi）。','轉開輪胎的氣嘴蓋。','用 + / − 按鈕設定目標胎壓。','將氣管前端用力壓在氣嘴上，直到沒有漏氣聲。機器會自動打氣，完成後會發出提示音。','四個輪胎都以相同方式打氣，並蓋回氣嘴蓋。','行駛一小段路後警示燈會熄滅。若未熄滅或再次亮起，請與我們聯絡。'],
+ how_h:'🔧 如何打氣', h1:"請找「셀프 서비스 코너」（自助服務區）招牌，通常在加油站旁。圓形機器就是打氣機，各休息站的外觀可能不同。", h2:"打開駕駛座車門，查看貼紙上的胎壓（psi）。", h3:"按 − / + 設定該數字。", h4:"轉開氣嘴蓋，將氣管用力壓緊。機器會自動打氣，發出聲音即完成。", h5:"四個輪胎都打好後蓋回氣嘴蓋。行駛一小段路後警示燈仍未熄滅，請與我們聯絡。", ask:"找不到嗎？請出示此畫面給工作人員",
  how_w:'剛行駛完輪胎較熱，顯示的數值會比實際高 4~6 psi。即使數字看起來偏高，也請勿放氣。各機器的操作方式可能略有不同。',
  car_h:'🚗 我的車建議胎壓', car_ph:'輸入車名（例：K5）', none:'此車款不在清單中，請查看駕駛座車門旁的貼紙。',
  summer:'春・夏・秋', winter:'冬季', front:'前', rear:'後', wheel:w=>'輪圈 '+w,
