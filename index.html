@@ -279,6 +279,14 @@
     .cargo-or { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 11px; font-weight: 800; color: #9ca3af; letter-spacing: 0.02em; }
     .cargo-or::before, .cargo-or::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
     .cargo-combo-note { margin: 8px 2px 0; font-size: 12.5px; color: #666; line-height: 1.5; font-weight: 600; }
+    .fold { background: #fff; border-radius: 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+    .fold summary { display: flex; align-items: center; padding: 18px 20px; cursor: pointer; list-style: none; }
+    .fold summary::-webkit-details-marker { display: none; }
+    .fold[open] .menu-arrow { transform: rotate(180deg); }
+    .fold-body { padding: 0 20px 20px; }
+    .fold-step { display: flex; gap: 12px; margin-bottom: 14px; font-size: 14.5px; line-height: 1.6; color: #333; }
+    .fold-step b { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #ed1c24; color: #fff; font-size: 13px; line-height: 24px; text-align: center; }
+    .fold-call { display: block; background: #ed1c24; color: #fff; text-align: center; font-weight: 800; font-size: 15px; padding: 14px; border-radius: 14px; text-decoration: none; }
   </style>
 </head>
 <body class="lang-ko">
@@ -1355,6 +1363,20 @@
         </a>
       </div>
 
+      <details class="fold" id="battery-help" ontoggle="if (this.open) trackEvent('menu_view', { menu: 'battery' })">
+        <summary>
+          <span class="menu-icon"><i class="fas fa-car-battery"></i></span>
+          <span class="menu-text"><strong data-i18n="bat_title">시동이 안 걸릴 때</strong><span data-i18n="bat_desc">배터리 방전 확인 방법, 긴급출동</span></span>
+          <i class="fas fa-chevron-down menu-arrow"></i>
+        </summary>
+        <div class="fold-body">
+          <div class="fold-step"><b>1</b><span data-i18n="bat_1">기어가 <strong>P</strong>인지 확인하고, 브레이크를 밟은 채 시동 버튼을 누르세요.</span></div>
+          <div class="fold-step"><b>2</b><span data-i18n="bat_2">그래도 안 되면 <strong>스마트키로 시동 버튼을 직접</strong> 누르세요. 키 배터리가 약할 때 쓰는 방법입니다.</span></div>
+          <div class="fold-step"><b>3</b><span data-i18n="bat_3">계속 안 되면 차량 배터리 방전일 수 있습니다. 전화로 긴급출동을 요청하세요. (24시간)</span></div>
+          <a href="tel:1588-1230" class="fold-call" data-i18n="bat_call">📞 1588-1230 (1번)</a>
+        </div>
+      </details>
+
       <a href="/tire/" class="menu-item" style="background: #fff; padding: 18px 20px; margin-bottom: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.04);">
         <div class="menu-icon"><i class="fas fa-gauge-high"></i></div>
         <div class="menu-text">
@@ -1562,6 +1584,19 @@
             </li>
           </ul>
         </div>
+        <details class="fold" id="snow-help" ontoggle="if (this.open) trackEvent('menu_view', { menu: 'snow' })">
+          <summary>
+            <span class="menu-icon"><i class="fas fa-snowflake"></i></span>
+            <span class="menu-text"><strong data-i18n="snow_title">눈길 운전</strong><span data-i18n="snow_desc">타이어 종류, 스노우체인 무료 대여</span></span>
+            <i class="fas fa-chevron-down menu-arrow"></i>
+          </summary>
+          <div class="fold-body">
+            <div class="fold-step"><b>✓</b><span data-i18n="snow_1">모든 차량은 <strong>사계절 타이어</strong>입니다. 겨울용(스노우) 타이어가 아니므로 눈길과 빙판길에서 미끄러질 수 있습니다.</span></div>
+            <div class="fold-step"><b>✓</b><span data-i18n="snow_2">스노우체인이 필요하면 <strong>차량을 받기 전에</strong> 미리 말씀해 주세요. <strong>무료</strong>로 빌려 드립니다.</span></div>
+            <div class="fold-step"><b>✓</b><span data-i18n="snow_3">천천히 운전하고 앞차와 거리를 넓게 두세요. 급출발과 급브레이크는 피하세요.</span></div>
+            <div class="fold-step"><b>✓</b><span data-i18n="snow_4">체인을 끼웠을 때는 <strong>시속 30km 이하</strong>로 운전하고, 눈이 없는 도로에서는 빼세요.</span></div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
