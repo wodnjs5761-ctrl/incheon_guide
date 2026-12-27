@@ -39,9 +39,14 @@
     h1 { font-size: 23px; line-height: 1.35; margin: 10px 0 8px; }
     h2 { font-size: 18px; margin: 0 0 12px; }
     .lead { font-size: 15px; line-height: 1.6; color: #444; margin: 0 0 20px; }
-    .card { background: #fff; border-radius: 20px; padding: 20px; margin-bottom: 20px; }
-    .stop { background: #fef2f2; border: 2px solid #ed1c24; }
-    .stop h2 { color: #c8141b; }
+    .card { background: #fff; border-radius: 20px; margin-bottom: 12px; scroll-margin-top: 84px; }
+    summary { list-style: none; display: flex; align-items: center; min-height: 68px; padding: 14px 20px; font-size: 17px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ''; margin-left: auto; flex: 0 0 9px; height: 9px; border: solid #9ca3af; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-3px,-3px); transition: transform .2s; }
+    details[open] > summary::after { transform: rotate(225deg) translate(-3px,-3px); }
+    .body { padding: 2px 20px 20px; }
+    .danger { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #c8141b; color: #fff; border-radius: 20px; padding: 16px 20px; margin-bottom: 12px; text-decoration: none; }
+    .danger b { display: block; font-size: 16px; line-height: 1.45; } .danger small { display: block; font-size: 14px; margin-top: 4px; } .danger i { font-style: normal; font-size: 26px; }
     ul, ol { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.65; }
     li + li { margin-top: 5px; }
     .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; text-decoration: none; padding: 10px; text-align: center; }
@@ -49,10 +54,10 @@
     .naver { background: #03a94d; color: #fff; }
     .kakao { background: #fee500; color: #191600; }
     .wa { background: #25d366; color: #06331a; }
-    .stop .btn { margin-top: 14px; }
     .row { display: flex; gap: 8px; }
     .row .btn { font-size: 14px; min-height: 44px; }
-    .status { font-size: 14px; line-height: 1.5; color: #444; margin: 12px 0 0; min-height: 21px; }
+    .status { font-size: 14px; line-height: 1.5; color: #444; margin: 12px 0 0; }
+    .status:empty { display: none; }
     .status.err { color: #c8141b; font-weight: 700; }
     .field { display: block; margin-top: 14px; font-size: 13.5px; font-weight: 700; color: #444; }
     .field select, .field input { display: block; width: 100%; margin-top: 6px; }
@@ -60,14 +65,16 @@
     #map { height: 300px; border-radius: 16px; margin-top: 14px; background: #e8edf0; z-index: 1; }
     .note { font-size: 13px; line-height: 1.6; color: #555; margin: 12px 0 0; }
     .warn { background: #fff7ed; color: #9a3412; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.6; font-weight: 600; margin: 14px 0 0; }
-    .st { border-top: 1px solid #e5e7eb; padding: 16px 0; }
-    .st:first-child { margin-top: 6px; }
-    .st:last-child { padding-bottom: 0; }
+    .st { border-top: 1px solid #e5e7eb; }
+    .st:first-child { border-top: 0; margin-top: 8px; }
+    .st summary { display: block; min-height: 0; padding: 13px 0; font-size: inherit; font-weight: inherit; }
+    .st summary::after { content: none; }
+    .st .row { padding-bottom: 16px; }
     .st-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
     .st-name { font-size: 16px; font-weight: 800; }
     .st-dist { font-size: 15px; font-weight: 800; color: #ed1c24; white-space: nowrap; }
-    .st-dir { font-size: 14px; font-weight: 700; color: #1d4ed8; margin: 4px 0 2px; }
-    .st-road { font-size: 13px; color: #555; margin-bottom: 10px; }
+    .st-dir { font-size: 14px; font-weight: 700; color: #1d4ed8; margin: 4px 0 0; }
+    .st-road { font-size: 13px; color: #555; font-weight: 400; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip { background: #f3f4f6; border: 1px solid transparent; border-radius: 12px; padding: 10px 13px; font-size: 14px; font-weight: 700; color: #222; cursor: pointer; }
     .chip.on { background: #111; color: #fff; }
@@ -80,7 +87,6 @@
     .psi b { display: block; font-size: 25px; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .wheel { font-size: 14px; font-weight: 800; margin: 14px 0 0; }
     .num { width: 26px; height: 26px; border-radius: 50%; background: #ed1c24; color: #fff; font-weight: 800; font-size: 14px; line-height: 22px; text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-    .scope { background: #eef4ff; color: #1e3a8a; border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; }
     .tabs { display: flex; background: #f3f4f6; border-radius: 14px; padding: 4px; margin-bottom: 14px; }
     .tabs button { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 44px; font-size: 14.5px; font-weight: 700; color: #555; cursor: pointer; }
     .tabs button[aria-selected=true] { background: #fff; color: #111; box-shadow: 0 1px 5px rgba(0,0,0,.14); }
@@ -106,17 +112,11 @@
     <a class="back" href="/">← <span data-t="back"></span></a>
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
+    <a class="danger" href="tel:1588-1230" data-m="phone"><span><b data-t="stop_h"></b><small data-t="call"></small></span><i aria-hidden="true">📞</i></a>
 
-    <section class="card stop">
-      <h2 data-t="stop_h"></h2>
-      <ul data-t="stop_l"></ul>
-      <p class="note" style="color:#7f1d1d;font-size:14px;" data-t="stop_p"></p>
-      <a class="btn red" href="tel:1588-1230" data-m="phone" data-t="call"></a>
-    </section>
-
-    <section class="card">
-      <h2 data-t="find_h"></h2>
-      <p class="note scope" data-t="scope"></p>
+    <details class="card" id="find">
+      <summary data-t="find_h"></summary>
+      <div class="body">
       <div class="tabs" role="tablist">
         <button role="tab" id="tab-route" data-t="tab_route"></button>
         <button role="tab" id="tab-near" data-t="tab_near"></button>
@@ -137,31 +137,37 @@
       <div id="map"></div>
       <p class="warn" id="dir-warn"></p>
       <div id="list"></div>
-      <p class="note" id="private"></p>
-      <p class="note" data-t="find_note"></p>
-    </section>
+      <p class="note" data-t="scope"></p>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2 data-t="how_h"></h2>
+    <details class="card" id="how">
+      <summary data-t="how_h"></summary>
+      <div class="body">
       <ol data-t="how_l"></ol>
       <p class="warn" data-t="how_w"></p>
-    </section>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2 data-t="car_h"></h2>
-      <input id="car" type="search" autocomplete="off" style="width:100%">
+    <details class="card" id="car">
+      <summary data-t="car_h"></summary>
+      <div class="body">
+      <input id="car-name" type="search" autocomplete="off" style="width:100%">
       <div class="chips" id="chips"></div>
       <div id="car-result" aria-live="polite"></div>
-    </section>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2 data-t="help_h"></h2>
+    <details class="card" id="help">
+      <summary data-t="help_h"></summary>
+      <div class="body">
       <p class="lead" style="margin-bottom:14px;" data-t="help_p"></p>
       <div class="row">
         <a class="btn wa" id="wa" target="_blank" data-m="whatsapp">WhatsApp</a>
         <a class="btn kakao" href="https://pf.kakao.com/_Xxcnxbxb" target="_blank" data-m="kakao" data-t="kakao"></a>
       </div>
-    </section>
+      </div>
+    </details>
     <p class="src" data-t="src"></p>
   </main>
 
