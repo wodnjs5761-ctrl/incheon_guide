@@ -9,7 +9,7 @@ ko: {
  tab_route:'내 경로로 찾기', tab_near:'내 주변에서 찾기', from:'출발', to:'도착', here:'📍 내 위치', pick:'선택', s_same:'출발지와 도착지를 다르게 선택해 주세요.', s_none:'이 경로에는 표시할 휴게소가 없습니다. 다른 경로를 선택하거나 내 주변에서 찾아 주세요.', s_route:n=>'가는 방향의 휴게소 '+n+'곳을 지나는 순서대로 보여드립니다.',
  total:(k,n)=>'약 '+k+'km · 휴게소 '+n+'곳',
 
- dir_warn:'내가 가는 방향의 휴게소만 이용할 수 있습니다.',
+ dir_warn:'고속도로 휴게소는 대부분 가는 방향에 따라 따로 있습니다. 내비게이션이 멀리 돌아가거나 가까운데도 시간이 오래 걸리면 반대 방향 휴게소일 수 있습니다. 목록에서 다른 휴게소를 선택하세요.',
 
  s_wait:'위치를 확인하고 있습니다…', s_ok:'내 위치에서 가까운 순서입니다.', s_deny:'위치 권한이 꺼져 있습니다. 브라우저 설정에서 위치를 허용하거나 출발지나 고속도로를 직접 선택해 주세요.', s_fail:'위치를 확인하지 못했습니다. 다시 누르거나 출발지나 고속도로를 직접 선택해 주세요.', s_far:'현재 위치가 한국이 아닌 것으로 보입니다. 출발지나 고속도로를 직접 선택해 주세요.',
  naver:'네이버지도', kakaomap:'카카오맵', tel:'전화', toward:d=>d+' 방향', both:'양방향', sa:n=>n+'휴게소', roadn:(no,n)=>n+' ('+no+'번)', roadno:no=>no+'번', me:'내 위치',
@@ -33,7 +33,7 @@ en: {
  tab_route:'Along my route', tab_near:'Near me', from:'From', to:'To', here:'📍 My location', pick:'Select', s_same:'Choose two different places.', s_none:'There are no rest areas to show on this route. Choose another route or search near you.', s_route:n=>n+' rest area(s) in your direction, in the order you will pass them.',
  total:(k,n)=>'About '+k+' km · '+n+' rest area(s)',
 
- dir_warn:'You can only use rest areas in your driving direction.',
+ dir_warn:'Most rest areas serve only one side of the highway. If navigation shows a long detour, or a long time for a short distance, it may be on the opposite side. Choose another rest area from the list.',
 
  s_wait:'Checking your location…', s_ok:'Sorted by distance from you.', s_deny:'Location access is off. Allow it in your browser settings, or choose a starting city or expressway instead.', s_fail:'We could not get your location. Try again, or choose a starting city or expressway instead.', s_far:'You do not seem to be in Korea right now. Choose a starting city or expressway instead.',
  naver:'Naver Map', kakaomap:'KakaoMap', tel:'Call', toward:d=>'Toward '+rom(d)+' ('+d+')', both:'Both directions', sa:n=>rom(n)+' Rest Area ('+n+')', roadn:(no,n)=>'Route '+no+' · '+rom(n.replace(/선$/,''))+' Line', roadno:no=>'Route '+no, me:'You',
@@ -57,7 +57,7 @@ ja: {
  tab_route:'ルートから探す', tab_near:'現在地から探す', from:'出発', to:'到着', here:'📍 現在地', pick:'選択', s_same:'出発地と到着地は別の場所を選んでください。', s_none:'このルートには表示できるサービスエリアがありません。別のルートを選ぶか、現在地から探してください。', s_route:n=>'進行方向のサービスエリア'+n+'か所を、通過する順に表示しています。',
  total:(k,n)=>'約'+k+'km・サービスエリア'+n+'か所',
 
- dir_warn:'進行方向のサービスエリアのみ利用できます。',
+ dir_warn:'サービスエリアの多くは進行方向ごとに分かれています。ナビが大きく遠回りする場合や、近いのに時間がかかる場合は、反対方向の可能性があります。リストから別の場所を選んでください。',
 
  s_wait:'現在地を確認しています…', s_ok:'現在地から近い順です。', s_deny:'位置情報がオフになっています。ブラウザの設定で許可するか、出発地または高速道路を直接選んでください。', s_fail:'現在地を確認できませんでした。もう一度押すか、出発地または高速道路を直接選んでください。', s_far:'現在地が韓国ではないようです。出発地または高速道路を直接選んでください。',
  naver:'NAVERマップ', kakaomap:'カカオマップ', tel:'電話', toward:d=>rom(d)+'（'+d+'）方面', both:'両方向', sa:n=>rom(n)+' サービスエリア（'+n+'）', roadn:(no,n)=>'高速'+no+'号線・'+rom(n.replace(/선$/,''))+'線', roadno:no=>'高速'+no+'号線', me:'現在地',
@@ -81,7 +81,7 @@ zh: {
  tab_route:'依路線尋找', tab_near:'在我附近尋找', from:'出發', to:'抵達', here:'📍 我的位置', pick:'請選擇', s_same:'請選擇不同的出發地與目的地。', s_none:'此路線沒有可顯示的休息站。請選擇其他路線，或在您附近尋找。', s_route:n=>'依經過順序顯示行駛方向的 '+n+' 個休息站。',
  total:(k,n)=>'約 '+k+' 公里・'+n+' 個休息站',
 
- dir_warn:'只能使用行駛方向的休息站。',
+ dir_warn:'高速公路休息站大多依行駛方向分開設置。若導航繞了一大圈，或距離很近卻要很久，可能是對向的休息站，請從清單中選擇其他休息站。',
 
  s_wait:'正在確認您的位置…', s_ok:'依距離由近到遠排列。', s_deny:'定位權限已關閉。請在瀏覽器設定中允許定位，或直接選擇出發地或高速公路。', s_fail:'無法取得您的位置。請再試一次，或直接選擇出發地或高速公路。', s_far:'您目前似乎不在韓國。請直接選擇出發地或高速公路。',
  naver:'NAVER 地圖', kakaomap:'KakaoMap', tel:'電話', toward:d=>'往 '+rom(d)+'（'+d+'）方向', both:'雙向', sa:n=>rom(n)+' 休息站（'+n+'）', roadn:(no,n)=>'高速公路 '+no+' 號・'+rom(n.replace(/선$/,''))+' 線', roadno:no=>'高速公路 '+no+' 號', me:'我的位置',
